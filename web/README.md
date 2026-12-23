@@ -12,6 +12,8 @@ English-first workspace for unboxDevelopersClub | Global Knowledge Engine, with 
 - Donate displays the project's supported receiving address and network/asset combinations; donations are voluntary and are not required to use GKE.
 
 The 10-second splash is a minimum display period. The welcome gate appears immediately afterwards; local exploration remains available without a cloud account.
+The English/Persian selector also controls dynamically rendered graph-inspector metrics, historical category labels, number formatting and snapshot-date locale. The English interface is left-to-right; Persian is right-to-left.
+
 
 ## Pages and in-app guides
 
