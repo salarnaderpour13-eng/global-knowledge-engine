@@ -202,4 +202,225 @@
           <div class="filter-group">
             <label class="filter-field"><span>مفهوم</span><input id="graphSearch" placeholder="برای مثال: philosophy"></label>
             <label class="filter-field select-field"><span>تعداد گره</span><select id="graphTopK"><option value="100">۱۰۰</option><option value="200">۲۰۰</option><option value="500">۵۰۰</option><option value="1000" selected>۱۰۰۰</option></select></label>
-            <label class="filter-field select-field"><span>حداقل ارتباط</span><select id="edgeThreshold"><option value="1">همهٔ روابط</option><option value="2" selected>۲ سند مشترک</option><option value="10">۱۰ سند �
+            <label class="filter-field select-field"><span>حداقل ارتباط</span><select id="edgeThreshold"><option value="1">همهٔ روابط</option><option value="2" selected>۲ سند مشترک</option><option value="10">۱۰ سند مشترک</option><option value="25">۲۵ سند مشترک</option><option value="50">۵۰ سند مشترک</option></select></label>
+            <label class="filter-field year-field"><span>از سال</span><input id="graphStartYear" type="number" value="-600" min="-3000" max="3000" aria-label="از سال"></label>
+            <label class="filter-field year-field"><span>تا سال</span><input id="graphEndYear" type="number" value="2026" min="-3000" max="3000" aria-label="تا سال"></label>
+            <label class="toggle-field"><input type="checkbox" id="labelToggle" checked><span class="toggle-ui"></span> برچسب مفاهیم</label>
+            <label class="toggle-field"><input type="checkbox" id="showIsolated"><span class="toggle-ui"></span> گره‌های بی‌پیوند (<span id="isolatedCount">—</span>)</label>
+          </div>
+          <div class="graph-stats-inline"><span><i class="legend-node"></i><b id="graphNodeCount">—</b> گره</span><span><i class="legend-edge"></i><b id="graphEdgeCount">—</b> رابطه</span></div>
+        </div>
+        <div class="graph-stage">
+          <div class="graph-grid"></div>
+          <canvas id="graphCanvas" aria-label="گراف تعاملی مفاهیم"></canvas>
+          <div class="graph-overlay top-left">
+            <span class="overlay-chip"><i class="live-dot"></i> گراف مبتنی بر دادهٔ واقعی پروژه</span>
+            <span class="overlay-chip dim" id="graphDate">snapshot —</span>
+          </div>
+          <div class="graph-overlay bottom-left">
+            <span class="graph-hint">برای انتخاب گره کلیک کنید · برای جابه‌جایی بکشید · اسکرول برای بزرگ‌نمایی</span>
+          </div>
+          <div class="graph-zoom">
+            <button id="zoomIn" title="بزرگ‌نمایی">＋</button>
+            <button id="zoomOut" title="کوچک‌نمایی">−</button>
+            <button id="resetZoom" title="بازنشانی">⌂</button>
+          </div>
+          <div class="graph-loading" id="graphLoading">در حال آماده‌سازی گراف…</div>
+        </div>
+        <div class="graph-legend">
+          <span><i class="legend-node cyan-fill"></i> مفهوم</span>
+          <span><i class="legend-node halo-fill"></i> گرهٔ منتخب</span>
+          <span><i class="legend-line"></i> هم‌وقوعی در یک رکورد</span>
+          <span class="legend-spacer"></span>
+          <span class="muted" id="graphMethod">روش رتبه‌بندی: —</span>
+        </div>
+        <div class="method-note"><b>تفسیر رابطه:</b> هم‌وقوعی دو مفهوم در یک رکورد، به‌تنهایی به معنای علیت، تأثیر تاریخی، استنتاج یا تأیید علمی نیست. <span id="edgeMeaning"></span></div>
+      </section>
+
+      <section class="view" id="view-history">
+        <div class="view-heading">
+          <div>
+            <div class="eyebrow">HISTORICAL KNOWLEDGE / 02</div>
+            <h1>اطلس تاریخی دانش</h1>
+            <p>نمای چندبعدی از بازه‌های تاریخی، دسته‌ها، منابع و گسترهٔ جغرافیایی ثبت‌شده</p>
+          </div>
+          <div class="heading-actions">
+            <label class="compact-select"><span>دسته</span><select id="historyCategory"><option value="all">همهٔ دسته‌ها</option><option value="religion_or_religious_movement">دین و جنبش‌های دینی</option><option value="culture">فرهنگ</option><option value="philosophy">فلسفه</option></select></label>
+            <button class="outline-button" id="exportHistory">⇩ خروجی CSV</button>
+          </div>
+        </div>
+        <details class="guide-panel"><summary><span>راهنمای این صفحه</span><b>چطور اطلس تاریخی را تفسیر کنم؟</b></summary><div class="guide-content"><p>۱) دستهٔ دین، فرهنگ یا فلسفه را فیلتر کن. ۲) روی جزئیات رکورد اول تمرکز کن و مبنای تاریخ را بخوان. ۳) نمودارهای دسته، نوع سند، برچسب، منطقه و تراکم زمانی را با هم مقایسه کن. ۴) برای تحلیل بیرونی از خروجی CSV استفاده کن.</p><p class="guide-warning">تاریخ ثبت یا بازهٔ گزارش‌شده الزاماً تاریخ پیدایش یا استمرار یک سنت نیست؛ دسته‌ها نیز ممکن است هم‌پوشانی داشته باشند.</p></div></details>
+        <div class="history-kpis" id="historyKpis"></div>
+        <div class="dashboard-grid">
+          <article class="dash-panel edition-panel">
+            <div class="panel-heading"><div><span class="panel-kicker">RECORD INSPECTOR</span><h3>جزئیات ثبت تاریخی</h3></div><span class="panel-menu">···</span></div>
+            <div id="historyDetail" class="history-detail"></div>
+          </article>
+          <article class="dash-panel radial-panel">
+            <div class="panel-heading"><div><span class="panel-kicker">CATEGORY RELATIONS</span><h3>ترکیب دسته‌ها</h3></div><span class="panel-menu">◎</span></div>
+            <div id="radialChart" class="radial-chart"></div>
+          </article>
+          <article class="dash-panel documents-panel">
+            <div class="panel-heading"><div><span class="panel-kicker">DOCUMENT FAMILIES</span><h3>خانوادهٔ اسناد</h3></div><span class="panel-menu">▤</span></div>
+            <div id="documentChart" class="bar-chart"></div>
+          </article>
+          <article class="dash-panel tags-panel">
+            <div class="panel-heading"><div><span class="panel-kicker">TAXONOMY</span><h3>توزیع برچسب‌های موضوعی</h3></div><span class="panel-menu">⌗</span></div>
+            <div id="tagChart" class="bar-chart"></div>
+          </article>
+          <article class="dash-panel geo-panel">
+            <div class="panel-heading"><div><span class="panel-kicker">REGIONAL COVERAGE</span><h3>پوشش جغرافیایی ثبت‌ها</h3></div><span class="panel-menu">⌖</span></div>
+            <div id="geoChart" class="bar-chart geo-bars"></div>
+            <div class="chart-footnote">بر پایهٔ برچسب منطقه در منبع؛ نمایش موقعیت دقیق جغرافیایی نیست.</div>
+          </article>
+          <article class="dash-panel time-panel">
+            <div class="panel-heading"><div><span class="panel-kicker">TIME DISTRIBUTION</span><h3>تراکم زمانی بازه‌ها و رویدادها</h3></div><div class="panel-legend"><span><i class="time-interval"></i> بازه</span><span><i class="time-event"></i> رویداد ثبت</span></div></div>
+            <div id="timeChart" class="time-chart"></div>
+          </article>
+        </div>
+        <div class="method-note"><b>احتیاط تاریخی:</b> تاریخ‌های این پنل، بازه‌ها یا رخدادهایی هستند که در دادهٔ منبع گزارش شده‌اند؛ لزوماً تاریخ پیدایش، نخستین گواه یا استمرار یک سنت را اثبات نمی‌کنند. سال صفر نیز در قرارداد تاریخ‌گذاری استفاده نمی‌شود.</div>
+      </section>
+
+      <section class="view" id="view-sources">
+        <div class="view-heading">
+          <div><div class="eyebrow">DATA PROVENANCE / 03</div><h1>پوشش منابع و کیفیت داده</h1><p>منشأ، نوع، زبان و محدودیت هر مجموعهٔ داده را جداگانه بررسی کنید.</p></div>
+          <div class="heading-actions"><button class="outline-button" id="exportSources">⇩ خروجی JSON</button></div>
+        </div>
+        <details class="guide-panel"><summary><span>راهنمای این صفحه</span><b>چطور کیفیت پوشش منابع را بررسی کنم؟</b></summary><div class="guide-content"><p>۱) جدول منابع را برای شناخت منشأ و تعداد رکوردها ببین. ۲) کدهای زبان و خانوادهٔ اسناد را جداگانه بررسی کن. ۳) بخش شکاف‌های شناخته‌شده را برای محدودیت‌های مجموعه بخوان. ۴) گزارش JSON را برای ممیزی یا تحلیل بیشتر ذخیره کن.</p><p class="guide-warning">تعداد رکورد بیشتر لزوماً به معنی کیفیت بالاتر یا پوشش جامع‌تر نیست؛ شمارش چند منبع ممکن است هم‌پوشانی داشته باشد.</p></div></details>
+        <div class="source-kpis" id="sourceKpis"></div>
+        <div class="source-layout">
+          <article class="dash-panel source-panel"><div class="panel-heading"><div><span class="panel-kicker">CONNECTED SOURCE REGISTRY</span><h3>منابع واردشده در مجموعه</h3></div><span class="status-tag">فهرست دادهٔ فعلی</span></div><div id="sourceTable"></div></article>
+          <article class="dash-panel gap-panel"><div class="panel-heading"><div><span class="panel-kicker">KNOWN COVERAGE GAPS</span><h3>شکاف‌های پوشش شناخته‌شده</h3></div><span class="status-tag warning">نیازمند توسعه</span></div><div id="gapList"></div></article>
+          <article class="dash-panel language-panel"><div class="panel-heading"><div><span class="panel-kicker">LANGUAGE METADATA</span><h3>کدهای زبان پرتکرار</h3></div></div><div id="languageChart" class="bar-chart"></div></article>
+          <article class="dash-panel family-panel"><div class="panel-heading"><div><span class="panel-kicker">RECORD FAMILIES</span><h3>توزیع نوع رکورد در مجموعهٔ یکپارچه</h3></div></div><div id="familyChart" class="bar-chart"></div></article>
+        </div>
+        <div class="method-note"><b>یادآوری پوشش:</b> تعداد رکوردهای واردشده معادل حجم کل دانش بشری، جامعیت یک دوره یا کیفیت علمی محتوا نیست. متادیتا نیز مجوز بازنشر متن کامل را ایجاد نمی‌کند.</div>
+      </section>
+
+      <section class="view" id="view-evidence">
+        <div class="view-heading">
+          <div><div class="eyebrow">EVIDENCE WORKBENCH / 04</div><h1>کارگاه ارزیابی شواهد</h1><p>صف فعلی، جمله‌های نامزد ادعا را برای بررسی انسانی فهرست می‌کند.</p></div>
+          <div class="heading-actions"><span class="status-tag warning">تحلیل اعتبار هنوز انجام نشده</span></div>
+        </div>
+        <details class="guide-panel"><summary><span>راهنمای این صفحه</span><b>چطور صف ادعاها را ارزیابی کنم؟</b></summary><div class="guide-content"><p>۱) ابتدا نامزدهای استخراج‌شده را جمله‌های نیازمند بازبینی بدان. ۲) هر جمله را به منبع اصلی و بخش دقیق متن پیوند بده. ۳) سپس نوع مطالعه، روش، محدودیت‌ها و خطر سوگیری را بررسی کن. ۴) در مرحلهٔ بعد شواهد حمایت‌کننده، مخالف و خنثی را جداگانه ثبت کن.</p><p class="guide-warning">این صفحه فعلاً وضعیت صف را نشان می‌دهد؛ ادعاها اعتبارسنجی نشده‌اند و قطبیت شواهد به‌صورت خودکار تعیین نشده است.</p></div></details>
+        <div class="evidence-kpis" id="evidenceKpis"></div>
+        <div class="evidence-layout">
+          <article class="dash-panel evidence-panel"><div class="panel-heading"><div><span class="panel-kicker">REVIEW QUEUE</span><h3>وضعیت صف بررسی</h3></div></div><div id="evidenceStatus"></div></article>
+          <article class="dash-panel evidence-rules"><div class="panel-heading"><div><span class="panel-kicker">VALIDATION RULES</span><h3>آنچه هنوز نباید نتیجه‌گیری شود</h3></div></div><div id="evidenceLimits"></div></article>
+        </div>
+        <div class="method-note"><b>اصل روش‌شناختی:</b> جملهٔ استخراج‌شده از چکیده، یک نامزد برای بررسی است؛ نه ادعای تأییدشده، نه واحد مستقل شواهد و نه نشانهٔ حمایت یا مخالفت پژوهش.</div>
+      </section>
+
+      <section class="view" id="view-models">
+        <div class="view-heading"><div><div class="eyebrow">AI MODEL CONNECTOR / 05</div><h1>اتصال مدل‌های هوش مصنوعی</h1><p>ارائه‌دهنده، نشانی API، مدل و کلید اختصاصی خودت را مدیریت و آزمایش کن.</p></div><div class="heading-actions"><span class="status-tag">پشتیبانی از APIهای سازگار و چند پروتکل</span></div></div>
+        <details class="guide-panel"><summary><span>راهنمای این صفحه</span><b>چطور یک مدل جدید اضافه کنم؟</b></summary><div class="guide-content"><p>۱) یک نام دلخواه برای اتصال وارد کن. ۲) پروتکل API را انتخاب کن: OpenAI-compatible برای سرویس‌هایی مانند OpenAI، OpenRouter، Groq، Mistral و بسیاری از سرورهای محلی؛ یا پروتکل Anthropic / Gemini. ۳) نشانی کامل endpoint، شناسهٔ مدل و کلید را وارد کن. ۴) «آزمایش اتصال» را بزن و پس از موفقیت «ذخیرهٔ مدل» را انتخاب کن. ۵) مدل ذخیره‌شده را در محیط آزمایش انتخاب و پیام پژوهشی بفرست.</p><p class="guide-warning">کلید API مدل را از داشبورد رسمی همان ارائه‌دهنده بساز؛ این کلید با GKE_API_TOKEN فرق دارد. لینک‌های رسمی: <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">OpenAI</a> · <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google Gemini</a> · <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">Anthropic</a> · <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">OpenRouter</a> · <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq</a> · <a href="https://console.mistral.ai/api-keys/" target="_blank" rel="noopener noreferrer">Mistral</a> · <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">DeepSeek</a>. شرایط سنی، هزینه، اعتبار و محدودیت هر سرویس را پیش از استفاده بررسی کنید؛ در صورت نیاز به پرداخت یا احراز هویت، از والد یا سرپرست کمک بگیرید. در مرورگرهای وب endpoint باید CORS را بپذیرد. در Web و Windows کلید فقط در حافظهٔ همان نشست است؛ Android آن را با Android Keystore رمزنگاری می‌کند.</p></div></details>
+        <div class="models-layout">
+          <article class="dash-panel model-form-panel">
+            <div class="panel-heading"><div><span class="panel-kicker">PROVIDER REGISTRY</span><h3>افزودن یا ویرایش اتصال</h3></div><span class="status-tag">کلید محرمانه</span></div>
+            <label class="model-field">نام اتصال<input id="modelLabel" placeholder="مثلاً مدل پژوهشی من"></label>
+            <label class="model-field">پروتکل API<select id="modelProtocol"><option value="openai">OpenAI-compatible · Chat Completions</option><option value="anthropic">Anthropic Messages API</option><option value="gemini">Google Gemini REST API</option></select></label>
+            <div class="model-storage-note">نمونه‌های سازگار: OpenAI، OpenRouter، Groq، Together، Mistral، DeepSeek و endpointهای OpenAI-compatible مانند Ollama / LM Studio. نشانی را با مسیر کامل API وارد کن.</div>
+            <label class="model-field">نشانی کامل API<input id="modelEndpoint" dir="ltr" value="https://api.openai.com/v1/chat/completions" placeholder="https://provider.example/v1/chat/completions"></label>
+            <label class="model-field">شناسهٔ مدل<input id="modelId" dir="ltr" placeholder="gpt-4o-mini"></label>
+            <label class="model-field">کلید API<input id="modelApiKey" dir="ltr" type="password" autocomplete="off" placeholder="کلید را اینجا وارد کن"></label>
+            <div class="model-actions"><button class="outline-button" id="testModel">آزمایش اتصال</button><button class="primary-button" id="saveModel">ذخیرهٔ مدل</button></div>
+            <button class="text-button model-clear" id="clearModelForm">پاک‌کردن فرم</button>
+            <div class="cloud-result" id="modelTestResult">اتصال هنوز آزمایش نشده است.</div>
+          </article>
+          <article class="dash-panel model-list-panel">
+            <div class="panel-heading"><div><span class="panel-kicker">SAVED PROVIDERS</span><h3>اتصال‌های ذخیره‌شده</h3></div><span class="subtle-count" id="savedModelCount">۰ مدل</span></div>
+            <div id="modelList" class="model-list"><div class="inspector-note">هنوز مدلی اضافه نشده است.</div></div>
+            <div class="model-storage-note" id="modelStorageNote">کلیدها در حافظهٔ نشست نگهداری می‌شوند.</div>
+          </article>
+          <article class="dash-panel model-playground">
+            <div class="panel-heading"><div><span class="panel-kicker">MODEL PLAYGROUND</span><h3>آزمایش دستیار پژوهشگر</h3></div></div>
+            <label class="model-field">مدل فعال<select id="activeModel"><option value="">ابتدا یک مدل ذخیره کن</option></select></label>
+            <label class="model-field">پیام یا پرسش پژوهشی<textarea id="modelPrompt" rows="5" placeholder="پرسش، فرضیه یا دستور تحلیل را بنویس…"></textarea></label>
+            <div class="model-actions"><button class="primary-button" id="sendModelPrompt">ارسال به مدل منتخب</button></div>
+            <div id="modelResponse" class="model-response">پاسخ مدل پس از ارسال در این قسمت نمایش داده می‌شود.</div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <aside class="right-inspector" id="rightInspector">
+      <div class="inspector-head"><div><span class="eyebrow">INSPECTOR</span><h2>کاوشگر مفهوم</h2></div><button class="mini-icon" id="closeInspector">×</button></div>
+      <div class="selected-concept" id="selectedConcept">
+        <div class="selected-icon">◈</div><div><span>مفهوم منتخب</span><strong>در حال بارگذاری…</strong></div>
+      </div>
+      <div class="inspector-metrics" id="inspectorMetrics"></div>
+      <div class="inspector-section"><div class="section-row"><h3>ارتباط‌های نزدیک</h3><span class="subtle-count" id="neighborCount">—</span></div><div id="neighbors" class="neighbor-list"></div></div>
+      <div class="inspector-section"><div class="section-row"><h3>پوشش منبعی</h3></div><div id="sourceCoverage"></div></div>
+      <div class="inspector-section"><div class="section-row"><h3>تفسیر داده</h3></div><div class="inspector-note" id="inspectorNote">هر رابطه باید در متن منبع و زمینهٔ رشته‌ای خود بررسی شود.</div></div>
+      <div class="inspector-bottom"><button class="outline-button full-width" id="openHistoryView">مشاهدهٔ اطلس تاریخی ←</button></div>
+    </aside>
+  </div>
+  <footer class="statusbar">
+    <div><span class="status-dot"></span><span id="footerState">آماده</span><span class="footer-divider">·</span><span>GKE Workspace 1.5.0</span></div>
+    <div><span id="footerCounts">—</span><span class="footer-divider">·</span><span>DATA PROVENANCE ENABLED</span></div>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="helpModal" hidden>
+  <section class="modal-card extended-modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-head"><div><span class="eyebrow">GKE GUIDE</span><h2 id="helpTitle">Help and API setup</h2></div><button class="mini-icon" id="closeHelpModal">×</button></div>
+    <h3>GKE gateway API key</h3>
+    <ol class="help-list">
+      <li>Open the cloud connection panel or restart the app and choose <b>Create account and get key</b>.</li>
+      <li>Copy the personal GKE key. It is shown once and cannot be recovered.</li>
+      <li>Use <b>Check quota</b> in cloud settings to view your monthly allowance.</li>
+    </ol>
+    <p class="modal-copy">The gateway key enables GKE cloud graph jobs. It is separate from the API key of an AI provider. To use an external model, open <b>AI Models</b>, choose the provider protocol, endpoint and model ID, then enter that provider's own key.</p>
+    <h3>Workspace and exports</h3>
+    <p class="modal-copy">Save stores your current view and graph filters on this device. Save as downloads a portable workspace JSON file. Export offers JPG, PDF and Canvas JSON; the network and historical views also provide their own data exports.</p>
+    <div class="modal-actions"><a class="outline-button modal-link" href="https://github.com/salarnaderpour13-eng/global-knowledge-engine/blob/main/docs/API_SETUP.md" target="_blank" rel="noopener">API setup guide</a><a class="outline-button modal-link" href="https://github.com/salarnaderpour13-eng/global-knowledge-engine" target="_blank" rel="noopener">Project repository</a></div>
+  </section>
+</div>
+
+<div class="modal-backdrop" id="donateModal" hidden>
+  <section class="modal-card extended-modal" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+    <div class="modal-head"><div><span class="eyebrow">SUPPORT OPEN RESEARCH</span><h2 id="donateTitle">Donate to GKE</h2></div><button class="mini-icon" id="closeDonateModal">×</button></div>
+    <p class="modal-copy">Donations are voluntary and do not provide privileged access, research endorsement or guaranteed features. No donation is required to use GKE.</p>
+    <label class="modal-label">Project receiving address
+      <input id="donateAddress" type="text" dir="ltr" readonly value="0xc476F5e40b68ad74FC932c1f513e477988f8EEe6">
+    </label>
+    <button class="primary-button full-width" id="copyDonateAddress">Copy address</button>
+    <div class="donate-networks">
+      <div><b>Ethereum Mainnet</b><span>USDT · ERC-20</span></div>
+      <div><b>BNB Smart Chain</b><span>USDT · BEP-20</span></div>
+      <div><b>BNB Smart Chain</b><span>Native BNB</span></div>
+    </div>
+    <p class="modal-footnote">Select the exact network and asset in your wallet. Do not send ETH to this listing. Network or asset mismatches may result in permanent loss. Never share a seed phrase, private key or wallet password.</p>
+    <div class="cloud-result" id="donateResult" aria-live="polite"></div>
+  </section>
+</div>
+
+<div class="modal-backdrop" id="cloudModal" hidden>
+  <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head"><div><span class="eyebrow">CLOUD GATEWAY</span><h2 id="modalTitle">اتصال به سرویس GKE</h2></div><button class="mini-icon" id="closeCloudModal">×</button></div>
+    <p class="modal-copy">برای استفاده از پردازش ابری می‌توانید مستقیماً در GKE حساب بسازید؛ نیازی به دریافت توکن مدیر یا ثبت‌نام در سرویس دیگری نیست. حساب بدون ایمیل و رمز عبور ساخته می‌شود و فقط یک کلید محرمانه دریافت می‌کنید. کلید را امن نگه دارید؛ فقط هنگام ساخت یا تعویض کلید نمایش داده می‌شود و قابل بازیابی نیست. سهمیهٔ پایه ۲۵ کار پردازش در ماه است.</p>
+    <label class="modal-label">نشانی سرویس HTTPS<input id="apiBase" value="https://gke-mobile.gke-global-knowledge.workers.dev"></label>
+    <div class="modal-actions">
+      <button class="primary-button" id="registerGkeAccount">ایجاد حساب و دریافت کلید</button>
+      <button class="outline-button" id="checkGkeQuota">بررسی سهمیه</button>
+      <button class="outline-button" id="rotateGkeToken">تعویض کلید</button>
+      <button class="outline-button" id="revokeGkeAccount">لغو حساب</button>
+    </div>
+    <div class="token-panel" id="issuedGkeTokenPanel" hidden>
+      <label class="modal-label">کلید تازهٔ GKE؛ آن را همین حالا ذخیره کنید<input id="issuedGkeToken" type="text" dir="ltr" readonly autocomplete="off"></label>
+      <div class="modal-actions"><button class="outline-button" id="copyGkeToken">کپی کلید</button></div>
+    </div>
+    <label class="modal-label">کلید دسترسی شخصی<input id="apiToken" type="password" placeholder="gke_…"></label>
+    <div class="modal-actions"><button class="outline-button" id="testCloud">آزمایش اتصال</button><button class="primary-button" id="saveCloud">ذخیرهٔ اتصال</button></div>
+    <div class="cloud-result" id="cloudResult">وضعیت اتصال بررسی نشده است.</div>
+    <div class="modal-footnote">کلیدهای کاربران به‌صورت هش‌شده نگهداری می‌شوند و هر حساب سهمیهٔ جداگانه دارد. کلید را در گفت‌وگو، تصویر یا مخزن عمومی قرار ندهید. در Android ذخیره‌سازی اتصال با Android Keystore انجام می‌شود؛ نسخهٔ وب کلید را فقط در نشست جاری نگه می‌دارد. لغو حساب برگشت‌پذیر نیست.</div>
+  </section>
+</div>
+
+<div class="toast-region" id="toastRegion" aria-live="polite"></div>
+<script src="./data/gke-dashboard.js?v=3"></script>
+<script src="./i18n.js?v=3"></script>
+<script src="./app.js?v=9"></script>
+<script src="./toolbar.js?v=2"></script>
+</body>
+</html>
