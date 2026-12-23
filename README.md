@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/salarnaderpour13-eng/global-knowledge-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/salarnaderpour13-eng/global-knowledge-engine/actions/workflows/ci.yml)
 [![Latest Release](https://img.shields.io/github/v/release/salarnaderpour13-eng/global-knowledge-engine)](https://github.com/salarnaderpour13-eng/global-knowledge-engine/releases)
-[![License status](https://img.shields.io/badge/license-not%20yet%20selected-lightgrey.svg)](#license)
+[![License status](https://img.shields.io/badge/license-MIT-green.svg)](#license)
 
 **Global Knowledge Engine (GKE)** is a research workspace for collecting, organizing, exploring, and comparing scholarly and historical information across disciplines, languages, periods, and source collections.
 
@@ -347,9 +347,9 @@ Never publish a seed phrase, private key, recovery phrase, or wallet login crede
 
 ## License
 
-**No open-source license has been selected for this repository yet.** Public visibility on GitHub does not by itself grant permission to reuse, modify, redistribute, or commercially exploit the software or bundled data.
+The GKE source code in this repository is released under the **MIT License**. See [LICENSE](LICENSE) for the complete terms. The downloadable source package is [GKE-Source-v1.7.0.zip](GKE-Source-v1.7.0.zip).
 
-Until a license is added by the rights holder, all rights are reserved by default. Dataset and third-party source terms may differ from the software's eventual license. Do not assume that a future software license will grant rights to redistribute source datasets.
+The MIT License applies to the project software. Bundled datasets, snapshots, and third-party materials may be subject to separate provider or source terms; the software license does not grant additional rights to redistribute those materials.
 
 ---
 
