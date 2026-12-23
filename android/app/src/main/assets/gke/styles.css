@@ -107,6 +107,11 @@ kbd{font-size:10px;color:#7790a4;border:1px solid var(--line2);border-radius:5px
 .legend-node{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan)}
 .legend-edge{display:inline-block;width:12px;height:1px;background:#4b98ac}
 .graph-stage{position:relative;height:min(63vh,630px);min-height:390px;overflow:hidden;background:radial-gradient(circle at 50% 47%,rgba(27,73,99,.17),transparent 44%),#080f18;border:1px solid var(--line);border-top:0}
+.graph-stage:fullscreen,.graph-stage.graph-fullscreen-fallback{width:100vw;height:100vh;height:100dvh;min-height:0;max-height:none;margin:0;border:0;z-index:9999;background:#080f18}
+.graph-stage:fullscreen .graph-grid,.graph-stage.graph-fullscreen-fallback .graph-grid{background-size:42px 42px}
+.graph-stage:fullscreen .graph-zoom,.graph-stage.graph-fullscreen-fallback .graph-zoom{bottom:max(16px,env(safe-area-inset-bottom));right:max(16px,env(safe-area-inset-right))}
+.graph-stage:fullscreen .graph-overlay.top-left,.graph-stage.graph-fullscreen-fallback .graph-overlay.top-left{top:max(16px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left))}
+.graph-stage.graph-fullscreen-fallback{position:fixed;inset:0}
 .graph-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(99,142,171,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(99,142,171,.035) 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse at center,#000 15%,transparent 86%)}
 #graphCanvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
 #graphCanvas.dragging{cursor:grabbing}
@@ -119,6 +124,8 @@ kbd{font-size:10px;color:#7790a4;border:1px solid var(--line2);border-radius:5px
 .graph-zoom{position:absolute;bottom:12px;right:12px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:rgba(11,21,32,.92)}
 .graph-zoom button{width:31px;height:29px;border:0;border-bottom:1px solid var(--line);background:transparent;color:#b0c9d8;font-size:15px}
 .graph-zoom button:last-child{border-bottom:0}
+.graph-zoom button#toggleGraphFullscreen{font-size:18px;line-height:1.1}
+.graph-stage:fullscreen #toggleGraphFullscreen,.graph-stage.graph-fullscreen-fallback #toggleGraphFullscreen{color:var(--cyan)}
 .graph-zoom button:hover{background:#1a3445;color:var(--cyan)}
 .graph-loading{position:absolute;inset:0;display:grid;place-items:center;color:#81afc2;background:rgba(8,15,24,.92);font-size:12px}
 .graph-loading.hidden{display:none}
