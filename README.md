@@ -3,6 +3,10 @@
 [![CI](https://github.com/salarnaderpour13-eng/global-knowledge-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/salarnaderpour13-eng/global-knowledge-engine/actions/workflows/ci.yml)
 [![Latest Release](https://img.shields.io/github/v/release/salarnaderpour13-eng/global-knowledge-engine)](https://github.com/salarnaderpour13-eng/global-knowledge-engine/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](#license)
+[![Web app](https://img.shields.io/badge/demo-live%20web%20app-brightgreen)](https://salarnaderpour13-eng.github.io/global-knowledge-engine/)
+[![GitHub stars](https://img.shields.io/github/stars/salarnaderpour13-eng/global-knowledge-engine?style=social)](https://github.com/salarnaderpour13-eng/global-knowledge-engine/stargazers)
+
+**Explore the live app:** [Open GKE in your browser](https://salarnaderpour13-eng.github.io/global-knowledge-engine/) · **[Browse the source](https://github.com/salarnaderpour13-eng/global-knowledge-engine/tree/main)** · **[Get the v1.7.0 release](https://github.com/salarnaderpour13-eng/global-knowledge-engine/releases/tag/v1.7.0)** · **[Contribute or share feedback](https://github.com/salarnaderpour13-eng/global-knowledge-engine/issues/new/choose)
 
 **Global Knowledge Engine (GKE)** is a research workspace for collecting, organizing, exploring, and comparing scholarly and historical information across disciplines, languages, periods, and source collections.
 
@@ -29,6 +33,18 @@ Its long-term objective is to help researchers discover connections between conc
 - [Citation](#citation)
 - [Donations](#donations)
 - [License](#license)
+
+## Why explore GKE?
+
+GKE is an open-source experiment in cross-disciplinary, multilingual and historically aware research infrastructure. It aims to make it easier to inspect how concepts appear across sources and periods, while keeping the underlying evidence and limitations visible.
+
+- **Cross-disciplinary discovery:** explore topics across fields instead of staying inside one subject catalogue.
+- **Historical perspective:** inspect how concepts and source coverage change across time.
+- **Multilingual workflows:** work with metadata and translation-review processes across languages.
+- **Traceable research:** retain source identifiers and provenance so findings can be checked.
+- **Open development:** inspect the implementation, report issues, and propose improvements under the MIT license.
+
+GKE is an evolving research tool, not an authoritative knowledge base. The live demo illustrates the current interface; some analytical views use bundled reference snapshots rather than a continuously refreshed global corpus.
 
 ## What GKE does
 
@@ -318,6 +334,20 @@ Planned development areas include:
 - Strengthen automated tests and cross-version Windows runtime validation.
 
 Roadmap items are goals, not promises of availability in the current release. Contributions and documented issue reports are welcome.
+
+## Community and project feedback
+
+GKE is being developed in the open. Useful contributions include:
+
+- Reproducible bug reports with operating system, Python version, steps, and expected versus actual behavior.
+- New public catalogue or repository connectors, with rate-limit and licensing notes.
+- Tests for parsing, multilingual text, provenance, and historical date handling.
+- Documentation corrections, accessibility improvements, and translations.
+- Research-method reviews that identify where a metric could be misleading.
+
+Please search existing issues before opening a new one. Keep discussions specific, respectful, and evidence-based. Do not upload private datasets, credentials, or copyrighted material without permission.
+
+**Start here:** [Open a feature request or report a bug](https://github.com/salarnaderpour13-eng/global-knowledge-engine/issues/new/choose).
 
 ## Contributing
 
