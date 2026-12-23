@@ -37,6 +37,7 @@ jobs:
         run: |
           python -m json.tool web/data/gke-dashboard.json >/dev/null
           node --check web/app.js
+          node --check cloudflare/gke-mobile-worker.js
 
   windows-native-build:
     name: Native Windows build (MinGW-w64)
