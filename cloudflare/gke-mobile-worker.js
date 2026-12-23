@@ -262,4 +262,3 @@ export default {
     return json({ error: "not_found" }, 404);
   }
 };
-[exit status 0]
