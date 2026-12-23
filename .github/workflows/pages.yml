@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'GKE-Source-v1.7.0.zip'
+      - 'web/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -27,18 +27,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Extract the reviewed source package
-        run: |
-          unzip -q GKE-Source-v1.7.0.zip -d source
-          test -f source/web/index.html
-
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
       - name: Upload web app
         uses: actions/upload-pages-artifact@v3
         with:
-          path: source/web
+          path: web
 
       - name: Deploy
         id: deployment
