@@ -16,7 +16,7 @@
   <meta name="twitter:description" content="An open-source research workspace for cross-disciplinary, multilingual and historical knowledge exploration.">
   <link rel="canonical" href="https://salarnaderpour13-eng.github.io/global-knowledge-engine/">
   <title>Global Knowledge Engine (GKE) — Open Research Workspace</title>
-  <link rel="stylesheet" href="./styles.css?v=11">
+  <link rel="stylesheet" href="./styles.css?v=12">
 </head>
 <body>
 <div class="startup-splash" id="splashScreen" role="status" aria-live="polite">
@@ -222,6 +222,11 @@
           <span class="layout-hint">گره‌ها را بکشید و جابه‌جا کنید؛ تغییرات روی همین دستگاه ذخیره می‌شود.</span>
           <div class="layout-actions"><button class="quiet-action" id="saveGraphWorkspace" type="button">ذخیرهٔ فضای کار</button><button class="quiet-action" id="resetGraphLayout" type="button">بازنشانی چیدمان</button></div>
         </div>
+        <div class="graph-focus-tools" aria-label="ابزارهای مفهوم محوری">
+          <button class="quiet-action central-action" id="setCentralNode" type="button">◎ تعیین گرهٔ منتخب به‌عنوان مرکز</button>
+          <button class="quiet-action" id="toggleFocusMode" type="button" aria-pressed="false">تمرکز روی همسایگی: خاموش</button>
+          <span class="central-node-status" id="centralNodeStatus">مرکز مشخص نشده است</span>
+        </div>
         <div class="graph-stage">
           <div class="graph-grid"></div>
           <canvas id="graphCanvas" aria-label="گراف تعاملی مفاهیم"></canvas>
@@ -240,11 +245,12 @@
           <div class="graph-loading" id="graphLoading">در حال آماده‌سازی گراف…</div>
         </div>
         <div class="graph-legend">
-          <span><i class="legend-node hub-fill"></i> مرکزی</span>
+          <span><i class="legend-node hub-fill"></i> هاب ساختاری</span>
           <span><i class="legend-node bridge-fill"></i> میان‌پیوند</span>
           <span><i class="legend-node peripheral-fill"></i> پیرامونی</span>
           <span><i class="legend-node isolated-fill"></i> بی‌پیوند</span>
           <span><i class="legend-node halo-fill"></i> منتخب</span>
+          <span><i class="legend-node anchor-fill"></i> مفهوم محوری</span>
           <span><i class="legend-line"></i> هم‌وقوعی در یک رکورد</span>
           <span class="legend-spacer"></span>
           <span class="muted" id="graphMethod">روش رتبه‌بندی: —</span>
@@ -471,8 +477,8 @@
 
 <div class="toast-region" id="toastRegion" aria-live="polite"></div>
 <script src="./data/gke-dashboard.js?v=3"></script>
-<script src="./i18n.js?v=6"></script>
-<script src="./app.js?v=12"></script>
+<script src="./i18n.js?v=7"></script>
+<script src="./app.js?v=15"></script>
 <script src="./toolbar.js?v=3"></script>
 </body>
 </html>
