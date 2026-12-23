@@ -2,6 +2,24 @@
 
 Notable user-facing changes are recorded here. Dates use ISO 8601.
 
+## Web and Android workspace 1.5.0 — 2026-12-23
+
+### Added
+- A 10-second unboxDevelopersClub startup splash with an animated loading indicator, followed by a GKE welcome and account-access screen.
+- In-app guidance for creating or verifying a personal GKE gateway key, with a local-data-only entry option.
+- English as the first-run interface language, a persistent English/Persian selector, and automatic LTR/RTL layout switching.
+- A top toolbar with Save, Save as, Help and Donate actions.
+- Graph exports to JPG, PDF and editable Canvas JSON containing node positions, links, filters and viewport state.
+- Shared Web/Android UI assets and build-time parity checks.
+
+### Changed
+- Android companion app version advanced to 1.5.0 (version code 5).
+- Workspace preferences can be saved locally or exported as a portable JSON file; API credentials are not included in workspace exports.
+
+### Notes
+- Donate is an informational, voluntary-support panel; it does not initiate payments.
+- Cloud gateway access still uses the separate personal GKE key. AI-provider API keys remain configured in AI Models.
+
 ## 1.7.0 — 2026-12-23
 
 ### Added

@@ -1,6 +1,17 @@
-# GKE Web Workspace 1.4.0
+# GKE Web Workspace 1.5.0
 
-Persian-first workspace for unboxDevelopersClub | Global Knowledge Engine.
+English-first workspace for unboxDevelopersClub | Global Knowledge Engine, with a Persian interface option.
+
+## Startup and toolbar
+
+- The app opens with a 10-second unboxDevelopersClub splash screen, followed by the GKE account welcome gate.
+- Users can create a personal GKE gateway account, verify an existing personal key, or continue in local-data mode.
+- The top toolbar provides Save, Save as, Help, Donate and an English/Persian interface switcher.
+- Save stores workspace view/filter preferences on the current device. Save as exports a portable `.gkeworkspace.json` file.
+- Graph exports include network JSON plus JPG, PDF and Canvas JSON. Historical records remain exportable as CSV.
+- Donate displays the project's supported receiving address and network/asset combinations; donations are voluntary and are not required to use GKE.
+
+The 10-second splash is a minimum display period. The welcome gate appears immediately afterwards; local exploration remains available without a cloud account.
 
 ## Pages and in-app guides
 

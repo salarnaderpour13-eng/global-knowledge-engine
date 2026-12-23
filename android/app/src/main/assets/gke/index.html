@@ -1,14 +1,74 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#090e17">
-  <meta name="description" content="unboxDevelopersClub | Global Knowledge Engine — explore knowledge, concepts and historical connections.">
-  <title>GKE — Global Knowledge Engine</title>
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <meta name="description" content="Global Knowledge Engine (GKE) is an open-source, MIT-licensed research workspace for exploring cross-disciplinary knowledge, multilingual sources, concepts and historical connections.">
+  <meta name="keywords" content="Global Knowledge Engine, GKE, open source research, knowledge graph, digital humanities, historical research, multilingual research, scholarly metadata">
+  <meta name="author" content="Global Knowledge Engine contributors">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Global Knowledge Engine — Open Research Workspace">
+  <meta property="og:description" content="Explore concepts, scholarly sources and historical connections in an open-source, multilingual research workspace.">
+  <meta property="og:url" content="https://salarnaderpour13-eng.github.io/global-knowledge-engine/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Global Knowledge Engine">
+  <meta name="twitter:description" content="An open-source research workspace for cross-disciplinary, multilingual and historical knowledge exploration.">
+  <link rel="canonical" href="https://salarnaderpour13-eng.github.io/global-knowledge-engine/">
+  <title>Global Knowledge Engine (GKE) — Open Research Workspace</title>
+  <link rel="stylesheet" href="./styles.css?v=8">
 </head>
 <body>
+<div class="startup-splash" id="splashScreen" role="status" aria-live="polite">
+  <div class="splash-symbol">u<span>/</span></div>
+  <strong>unboxDevelopersClub</strong>
+  <span class="splash-subtitle">GLOBAL KNOWLEDGE ENGINE</span>
+  <div class="splash-loader" aria-hidden="true"></div>
+  <span class="splash-loading-text">Loading research environment</span>
+</div>
+
+<div class="startup-overlay" id="welcomeGate" hidden>
+  <section class="startup-card" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-brand"><span class="brand-symbol">u<span>/</span></span><span>unboxDevelopersClub</span></div>
+    <div class="eyebrow">GLOBAL KNOWLEDGE ENGINE</div>
+    <h1 id="welcomeTitle">Welcome to GKE</h1>
+    <p class="welcome-lead">Create your personal GKE account before entering the research workspace.</p>
+    <div class="welcome-steps">
+      <h2>Get your GKE API access</h2>
+      <ol>
+        <li>Select <b>Create account and get key</b>. GKE creates a private access key for this account.</li>
+        <li>Copy and safely store the key. It is displayed only once.</li>
+        <li>Continue into the workspace. Your base allowance is 25 cloud graph jobs per month.</li>
+      </ol>
+      <p><b>Important:</b> A GKE gateway key is not an OpenAI, Gemini or other model-provider API key. Provider keys are configured separately in <b>AI Models</b>.</p>
+    </div>
+    <div class="welcome-actions">
+      <button class="primary-button" id="welcomeRegisterAccount">Create account and get key</button>
+      <button class="outline-button" id="welcomeLocalMode">Continue with local data</button>
+    </div>
+    <div class="welcome-key-panel" id="welcomeKeyPanel" hidden>
+      <label class="modal-label">Your new GKE key — copy it before continuing
+        <input id="welcomeIssuedToken" type="text" dir="ltr" readonly autocomplete="off">
+      </label>
+      <div class="welcome-actions">
+        <button class="outline-button" id="welcomeCopyToken">Copy key</button>
+        <button class="primary-button" id="welcomeContinue">Save key and enter GKE</button>
+      </div>
+    </div>
+    <div class="welcome-key-panel" id="welcomeSavedPanel" hidden>
+      <p class="modal-copy">A GKE key is already stored on this device and can be verified before entering.</p>
+      <button class="primary-button full-width" id="welcomeSavedContinue">Verify saved key and enter GKE</button>
+    </div>
+    <div class="welcome-existing">
+      <label class="modal-label">Already have a personal GKE key?
+        <input id="welcomeExistingToken" type="password" dir="ltr" autocomplete="off" placeholder="Paste your gke_ key here">
+      </label>
+      <button class="outline-button" id="welcomeUseExisting">Verify key and continue</button>
+    </div>
+    <p class="welcome-status" id="welcomeStatus" aria-live="polite">Account creation is optional for local exploration; cloud processing requires a personal GKE key.</p>
+  </section>
+</div>
+
 <div class="app-shell">
   <header class="topbar">
     <div class="brand-lockup">
@@ -23,10 +83,19 @@
       <input id="globalSearch" type="search" placeholder="جست‌وجو در مفاهیم، آثار و تاریخ..." autocomplete="off">
       <kbd>Ctrl K</kbd>
     </div>
-    <div class="top-actions">
-      <span class="workspace-pill"><i></i> فضای پژوهش</span>
-      <button class="icon-button" id="cloudButton" title="تنظیمات اتصال ابری">☁</button>
-      <button class="avatar" title="پروفایل پژوهشگر">G</button>
+    <div class="top-actions toolbar-actions" aria-label="Workspace toolbar">
+      <button class="toolbar-button" id="saveWorkspace">Save</button>
+      <button class="toolbar-button" id="saveWorkspaceAs">Save as</button>
+      <button class="toolbar-button" id="helpButton">Help</button>
+      <button class="toolbar-button donate-tool" id="donateButton">Donate</button>
+      <label class="language-control" title="Interface language">
+        <span>Language</span>
+        <select id="languageSwitcher" aria-label="Interface language">
+          <option value="en" selected>English</option>
+          <option value="fa">فارسی</option>
+        </select>
+      </label>
+      <button class="icon-button" id="cloudButton" title="Cloud connection settings">☁</button>
     </div>
   </header>
 
@@ -117,6 +186,14 @@
           <div class="heading-actions">
             <button class="outline-button" id="fitGraph">⤢ مرکزچین</button>
             <button class="outline-button" id="exportGraph">⇩ خروجی شبکه</button>
+            <details class="export-menu" id="graphExportMenu">
+              <summary class="outline-button">Export ▾</summary>
+              <div class="export-menu-items">
+                <button type="button" id="exportJpg">JPG image</button>
+                <button type="button" id="exportPdf">PDF document</button>
+                <button type="button" id="exportCanvasJson">Canvas JSON</button>
+              </div>
+            </details>
             <button class="primary-button" id="analyzeCloud">✦ تحلیل درگاه ابری</button>
           </div>
         </div>
@@ -236,7 +313,7 @@
 
       <section class="view" id="view-models">
         <div class="view-heading"><div><div class="eyebrow">AI MODEL CONNECTOR / 05</div><h1>اتصال مدل‌های هوش مصنوعی</h1><p>ارائه‌دهنده، نشانی API، مدل و کلید اختصاصی خودت را مدیریت و آزمایش کن.</p></div><div class="heading-actions"><span class="status-tag">پشتیبانی از APIهای سازگار و چند پروتکل</span></div></div>
-        <details class="guide-panel"><summary><span>راهنمای این صفحه</span><b>چطور یک مدل جدید اضافه کنم؟</b></summary><div class="guide-content"><p>۱) یک نام دلخواه برای اتصال وارد کن. ۲) پروتکل API را انتخاب کن: OpenAI-compatible برای سرویس‌هایی مانند OpenAI، OpenRouter، Groq، Mistral و بسیاری از سرورهای محلی؛ یا پروتکل Anthropic / Gemini. ۳) نشانی کامل endpoint، شناسهٔ مدل و کلید را وارد کن. ۴) «آزمایش اتصال» را بزن و پس از موفقیت «ذخیرهٔ مدل» را انتخاب کن. ۵) مدل ذخیره‌شده را در محیط آزمایش انتخاب و پیام پژوهشی بفرست.</p><p class="guide-warning">کلید API را فقط از داشبورد رسمی همان ارائه‌دهنده بگیر. استفاده از API ممکن است هزینه داشته باشد. در مرورگرهای وب endpoint باید درخواست CORS را بپذیرد. در Web و Windows کلید فقط در حافظهٔ همان نشست است؛ Android آن را با Android Keystore رمزنگاری می‌کند.</p></div></details>
+        <details class="guide-panel"><summary><span>راهنمای این صفحه</span><b>چطور یک مدل جدید اضافه کنم؟</b></summary><div class="guide-content"><p>۱) یک نام دلخواه برای اتصال وارد کن. ۲) پروتکل API را انتخاب کن: OpenAI-compatible برای سرویس‌هایی مانند OpenAI، OpenRouter، Groq، Mistral و بسیاری از سرورهای محلی؛ یا پروتکل Anthropic / Gemini. ۳) نشانی کامل endpoint، شناسهٔ مدل و کلید را وارد کن. ۴) «آزمایش اتصال» را بزن و پس از موفقیت «ذخیرهٔ مدل» را انتخاب کن. ۵) مدل ذخیره‌شده را در محیط آزمایش انتخاب و پیام پژوهشی بفرست.</p><p class="guide-warning">کلید API مدل را از داشبورد رسمی همان ارائه‌دهنده بساز؛ این کلید با GKE_API_TOKEN فرق دارد. لینک‌های رسمی: <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">OpenAI</a> · <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google Gemini</a> · <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">Anthropic</a> · <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">OpenRouter</a> · <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq</a> · <a href="https://console.mistral.ai/api-keys/" target="_blank" rel="noopener noreferrer">Mistral</a> · <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">DeepSeek</a>. شرایط سنی، هزینه، اعتبار و محدودیت هر سرویس را پیش از استفاده بررسی کنید؛ در صورت نیاز به پرداخت یا احراز هویت، از والد یا سرپرست کمک بگیرید. در مرورگرهای وب endpoint باید CORS را بپذیرد. در Web و Windows کلید فقط در حافظهٔ همان نشست است؛ Android آن را با Android Keystore رمزنگاری می‌کند.</p></div></details>
         <div class="models-layout">
           <article class="dash-panel model-form-panel">
             <div class="panel-heading"><div><span class="panel-kicker">PROVIDER REGISTRY</span><h3>افزودن یا ویرایش اتصال</h3></div><span class="status-tag">کلید محرمانه</span></div>
@@ -279,9 +356,43 @@
     </aside>
   </div>
   <footer class="statusbar">
-    <div><span class="status-dot"></span><span id="footerState">آماده</span><span class="footer-divider">·</span><span>GKE Workspace 1.4.0</span></div>
+    <div><span class="status-dot"></span><span id="footerState">آماده</span><span class="footer-divider">·</span><span>GKE Workspace 1.5.0</span></div>
     <div><span id="footerCounts">—</span><span class="footer-divider">·</span><span>DATA PROVENANCE ENABLED</span></div>
   </footer>
+</div>
+
+<div class="modal-backdrop" id="helpModal" hidden>
+  <section class="modal-card extended-modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-head"><div><span class="eyebrow">GKE GUIDE</span><h2 id="helpTitle">Help and API setup</h2></div><button class="mini-icon" id="closeHelpModal">×</button></div>
+    <h3>GKE gateway API key</h3>
+    <ol class="help-list">
+      <li>Open the cloud connection panel or restart the app and choose <b>Create account and get key</b>.</li>
+      <li>Copy the personal GKE key. It is shown once and cannot be recovered.</li>
+      <li>Use <b>Check quota</b> in cloud settings to view your monthly allowance.</li>
+    </ol>
+    <p class="modal-copy">The gateway key enables GKE cloud graph jobs. It is separate from the API key of an AI provider. To use an external model, open <b>AI Models</b>, choose the provider protocol, endpoint and model ID, then enter that provider's own key.</p>
+    <h3>Workspace and exports</h3>
+    <p class="modal-copy">Save stores your current view and graph filters on this device. Save as downloads a portable workspace JSON file. Export offers JPG, PDF and Canvas JSON; the network and historical views also provide their own data exports.</p>
+    <div class="modal-actions"><a class="outline-button modal-link" href="https://github.com/salarnaderpour13-eng/global-knowledge-engine/blob/main/docs/API_SETUP.md" target="_blank" rel="noopener">API setup guide</a><a class="outline-button modal-link" href="https://github.com/salarnaderpour13-eng/global-knowledge-engine" target="_blank" rel="noopener">Project repository</a></div>
+  </section>
+</div>
+
+<div class="modal-backdrop" id="donateModal" hidden>
+  <section class="modal-card extended-modal" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+    <div class="modal-head"><div><span class="eyebrow">SUPPORT OPEN RESEARCH</span><h2 id="donateTitle">Donate to GKE</h2></div><button class="mini-icon" id="closeDonateModal">×</button></div>
+    <p class="modal-copy">Donations are voluntary and do not provide privileged access, research endorsement or guaranteed features. No donation is required to use GKE.</p>
+    <label class="modal-label">Project receiving address
+      <input id="donateAddress" type="text" dir="ltr" readonly value="0xc476F5e40b68ad74FC932c1f513e477988f8EEe6">
+    </label>
+    <button class="primary-button full-width" id="copyDonateAddress">Copy address</button>
+    <div class="donate-networks">
+      <div><b>Ethereum Mainnet</b><span>USDT · ERC-20</span></div>
+      <div><b>BNB Smart Chain</b><span>USDT · BEP-20</span></div>
+      <div><b>BNB Smart Chain</b><span>Native BNB</span></div>
+    </div>
+    <p class="modal-footnote">Select the exact network and asset in your wallet. Do not send ETH to this listing. Network or asset mismatches may result in permanent loss. Never share a seed phrase, private key or wallet password.</p>
+    <div class="cloud-result" id="donateResult" aria-live="polite"></div>
+  </section>
 </div>
 
 <div class="modal-backdrop" id="cloudModal" hidden>
@@ -308,6 +419,8 @@
 
 <div class="toast-region" id="toastRegion" aria-live="polite"></div>
 <script src="./data/gke-dashboard.js?v=3"></script>
+<script src="./i18n.js?v=2"></script>
 <script src="./app.js?v=7"></script>
+<script src="./toolbar.js?v=2"></script>
 </body>
 </html>
