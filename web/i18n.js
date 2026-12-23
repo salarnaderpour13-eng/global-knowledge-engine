@@ -108,6 +108,18 @@ Object.assign(faToEn,{
 "راهنمای این صفحه":"Page guide",
 "چطور گراف را بخوانم؟":"How do I read the graph?"
 });
+Object.assign(faToEn,{
+"احتیاط تاریخی:":"Historical caution:",
+"بررسی سهمیه":"Check quota",
+"تحول تاریخی":"Historical evolution",
+"گره‌های بی‌پیوند (":"Isolated nodes (",
+"۱۰ سند مشترک":"10 shared records",
+"۲۵ سند مشترک":"25 shared records",
+"۵۰ سند مشترک":"50 shared records",
+"امتیاز متوازن منبع و فراوانی خام دو شاخص توصیفی هستند؛ هیچ‌کدام به‌تنهایی اعتبار علمی یا تأثیر تاریخی را اندازه نمی‌گیرند.":"Source-balanced and raw-frequency scores are descriptive indicators; neither measures scientific validity or historical influence.",
+"کلیدهای کاربران به‌صورت هش‌شده نگهداری می‌شوند و هر حساب سهمیهٔ جداگانه دارد. کلید را در گفت‌وگو، تصویر یا مخزن عمومی قرار ندهید. در Android ذخیره‌سازی اتصال با Android Keystore انجام می‌شود؛ نسخهٔ وب کلید را فقط در نشست جاری نگه می‌دارد. لغو حساب برگشت‌پذیر نیست.":"User keys are stored only as hashes, and each account has its own quota. Never place a key in chat, screenshots or public repositories. Android stores connection credentials using Android Keystore; the web version keeps the key only in the current session. Account revocation cannot be undone.",
+"برای استفاده از پردازش ابری می‌توانید مستقیماً در GKE حساب بسازید؛ نیازی به دریافت توکن مدیر یا ثبت‌نام در سرویس دیگری نیست. حساب بدون ایمیل و رمز عبور ساخته می‌شود و فقط یک کلید محرمانه دریافت می‌کنید. کلید را امن نگه دارید؛ فقط هنگام ساخت یا تعویض کلید نمایش داده می‌شود و قابل بازیابی نیست. سهمیهٔ پایه ۲۵ کار پردازش در ماه است.":"Create a GKE account directly to use cloud processing. No operator token or third-party service account is required. Accounts are created without email or password; you receive one private key. Keep it safe: it is shown only when created or rotated and cannot be recovered. The base allowance is 25 jobs per month."
+});
 const enToFa = {};
 for (const [fa,en] of Object.entries(faToEn)) if (!enToFa[en]) enToFa[en]=fa;
 Object.assign(enToFa,{
@@ -223,6 +235,7 @@ function setLanguage(language, persist=true) {
   document.documentElement.lang=currentLanguage;
   document.documentElement.dir=currentLanguage==="fa"?"rtl":"ltr";
   translateTree();
+  window.dispatchEvent(new CustomEvent("gke:language-changed",{detail:{language:currentLanguage}}));
   const selector=document.getElementById("languageSwitcher");
   if (selector && selector.value!==currentLanguage) selector.value=currentLanguage;
   if (persist) { try { localStorage.setItem("gke.ui.language",currentLanguage); } catch {} }
