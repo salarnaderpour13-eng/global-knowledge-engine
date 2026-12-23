@@ -7,7 +7,7 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 ANDROID = ROOT / "android" / "app" / "src" / "main" / "assets" / "gke"
-FILES = ["index.html", "styles.css", "app.js", "data/gke-dashboard.js"]
+FILES = ["index.html", "styles.css", "app.js", "i18n.js", "toolbar.js", "data/gke-dashboard.js"]
 
 for relative in FILES:
     source = WEB / relative

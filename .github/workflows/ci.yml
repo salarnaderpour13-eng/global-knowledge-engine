@@ -37,7 +37,16 @@ jobs:
         run: |
           python -m json.tool web/data/gke-dashboard.json >/dev/null
           node --check web/app.js
+          node --check web/i18n.js
+          node --check web/toolbar.js
           node --check cloudflare/gke-mobile-worker.js
+          python scripts/sync_workspace_assets.py
+          cmp web/index.html android/app/src/main/assets/gke/index.html
+          cmp web/styles.css android/app/src/main/assets/gke/styles.css
+          cmp web/app.js android/app/src/main/assets/gke/app.js
+          cmp web/i18n.js android/app/src/main/assets/gke/i18n.js
+          cmp web/toolbar.js android/app/src/main/assets/gke/toolbar.js
+          cmp web/data/gke-dashboard.js android/app/src/main/assets/gke/data/gke-dashboard.js
 
   windows-native-build:
     name: Native Windows build (MinGW-w64)
