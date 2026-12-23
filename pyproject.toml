@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "global-knowledge-engine"
-version = "1.7.0"
+version = "1.8.0"
 description = "Auditable cross-disciplinary scholarly mapping and evidence synthesis scaffold"
 requires-python = ">=3.10"
 dependencies = ["requests>=2.31,<3"]

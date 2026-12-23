@@ -2,6 +2,9 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
+VERSION="$(sed -n 's/^version = "\([^"]*\)"/\1/p' pyproject.toml | head -n 1)"
+[[ -n "$VERSION" ]] || { echo "Could not read project version" >&2; exit 1; }
+OUTPUT_EXE="$ROOT/dist/GKE-Windows-v${VERSION}.exe"
 
 HAVE_REPORT_INPUTS=1
 for input in reports/global_concept_network.json reports/historical_presence_timeline.json reports/unified_corpus_summary.json reports/catalogue_coverage_summary.json reports/evidence_review_queue_summary.json reports/knowledge_analysis_summary.json reports/source_coverage_audit.json; do
@@ -32,7 +35,7 @@ command -v i686-w64-mingw32-windres
     -static -static-libgcc -static-libstdc++ -municode -mwindows \
     -Wl,--major-os-version,6 -Wl,--minor-os-version,1 \
     -Wl,--major-subsystem-version,6 -Wl,--minor-subsystem-version,1 \
-    GKE-Native.cpp gke-native-res.o -o ../dist/GKE-Windows-v1.7.0.exe \
+    GKE-Native.cpp gke-native-res.o -o "$OUTPUT_EXE" \
     -lwininet -lcrypt32 -lshell32 -lcomctl32 -lole32 -luuid
 )
 
@@ -40,5 +43,5 @@ python3 scripts/check_native_windows.py
 
 echo
 echo "Native Windows build completed:"
-ls -lh dist/GKE-Windows-v1.7.0.exe
-sha256sum dist/GKE-Windows-v1.7.0.exe
+ls -lh "$OUTPUT_EXE"
+sha256sum "$OUTPUT_EXE"

@@ -23,7 +23,7 @@ To publish the versioned GitHub Release immediately after the initial branch pus
 
     bash scripts/publish_github.sh --release
 
-The helper pushes a tag matching the version in pyproject.toml (for example, v1.7.0). This triggers the Release workflow.
+The helper pushes a tag matching the version in pyproject.toml (for example, v1.8.0). This triggers the Release workflow.
 
 ## Manual release alternative
 
@@ -32,8 +32,8 @@ The helper pushes a tag matching the version in pyproject.toml (for example, v1.
 3. Push the sanitized source to the public repository.
 4. Create and push a matching semantic-version tag, for example:
 
-       git tag v1.7.0
-       git push origin v1.7.0
+       git tag v1.8.0
+       git push origin v1.8.0
 
 5. The Release workflow reruns tests, builds the Windows executable, creates a sanitized source archive, generates SHA-256 checksums, and attaches all three files to a GitHub Release.
 

@@ -1,4 +1,4 @@
-# GKE Windows Native Application 1.7.0
+# GKE Windows Native Application 1.8.0
 
 **Standalone native Win32 application.** The Windows client does not open a browser, WebView, local web server, HTML, CSS or JavaScript workspace.
 
@@ -131,7 +131,7 @@ The script rebuilds the dashboard report bundle, generates windows/gke_native_da
 
 Output:
 
-dist/GKE-Windows-v1.7.0.exe
+dist/GKE-Windows-v1.8.0.exe
 
 ## Source files
 

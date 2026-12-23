@@ -2,6 +2,8 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
+VERSION="$(sed -n 's/^version = "\([^"]*\)"/\1/p' pyproject.toml | head -n 1)"
+[[ -n "$VERSION" ]] || { echo "Could not read project version" >&2; exit 1; }
 
 python3 scripts/build_dashboard_data.py
 python3 scripts/sync_workspace_assets.py
@@ -19,10 +21,10 @@ export PATH="$JAVA_HOME/bin:$(dirname "$GRADLE_BIN"):$PATH"
 
 "$GRADLE_BIN" -p android clean assembleDebug --offline --no-daemon
 mkdir -p dist
-cp android/app/build/outputs/apk/debug/app-debug.apk dist/GKE-Mobile-v1.6.0.apk
+cp android/app/build/outputs/apk/debug/app-debug.apk dist/GKE-Mobile-v${VERSION}.apk
 
 bash scripts/build_windows_native.sh
 
 printf '\nBuild outputs:\n'
-ls -lh android/app/build/outputs/apk/debug/app-debug.apk dist/GKE-Windows-v1.7.0.exe
-sha256sum android/app/build/outputs/apk/debug/app-debug.apk dist/GKE-Windows-v1.7.0.exe
+ls -lh android/app/build/outputs/apk/debug/app-debug.apk dist/GKE-Windows-v${VERSION}.exe
+sha256sum android/app/build/outputs/apk/debug/app-debug.apk dist/GKE-Windows-v${VERSION}.exe

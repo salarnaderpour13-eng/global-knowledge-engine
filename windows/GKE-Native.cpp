@@ -1283,7 +1283,7 @@ static void DrawHeader(HDC dc) {
     DrawTextBox(dc,L"u/",logo,C_TEXT,g_fontBold,DT_CENTER|DT_VCENTER);
     DrawTextBox(dc,L"unboxDevelopersClub",{62,8,270,29},C_TEXT,g_fontBold,DT_LEFT|DT_VCENTER);
     DrawTextBox(dc,L"GLOBAL KNOWLEDGE ENGINE",{62,29,300,48},C_DIM,g_fontSmall,DT_LEFT|DT_VCENTER);
-    DrawTextBox(dc,L"WORKSPACE  ·  NATIVE WINDOWS  ·  1.7.0",{g_width-420,12,g_width-35,40},C_MUTED,g_fontSmall,DT_LEFT|DT_VCENTER);
+    DrawTextBox(dc,L"WORKSPACE  ·  NATIVE WINDOWS  ·  1.8.0",{g_width-420,12,g_width-35,40},C_MUTED,g_fontSmall,DT_LEFT|DT_VCENTER);
 }
 static void DrawPageTabs(HDC dc) {
     RECT bar{220,58,g_width,109};Fill(dc,bar,RGB(9,16,25));
@@ -2451,7 +2451,7 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE,LPWSTR,int show) {
     int clientW=std::min(1480,std::max(1080,screenW-24));
     int clientH=std::min(930,std::max(680,screenH-76));
     RECT r{0,0,clientW,clientH};AdjustWindowRect(&r,WS_OVERLAPPEDWINDOW,FALSE);
-    HWND hwnd=CreateWindowExW(0,wc.lpszClassName,L"unboxDevelopersClub | Global Knowledge Engine — Native Windows 1.7.0",WS_OVERLAPPEDWINDOW|WS_CLIPCHILDREN,CW_USEDEFAULT,CW_USEDEFAULT,r.right-r.left,r.bottom-r.top,nullptr,nullptr,instance,nullptr);
+    HWND hwnd=CreateWindowExW(0,wc.lpszClassName,L"unboxDevelopersClub | Global Knowledge Engine — Native Windows 1.8.0",WS_OVERLAPPEDWINDOW|WS_CLIPCHILDREN,CW_USEDEFAULT,CW_USEDEFAULT,r.right-r.left,r.bottom-r.top,nullptr,nullptr,instance,nullptr);
     if(!hwnd)return 2;
     SetMenu(hwnd,CreateAppMenu());DrawMenuBar(hwnd);
     ACCEL accelTable[]={{FVIRTKEY|FCONTROL,'N',IDM_NEW_PROJECT},{FVIRTKEY|FCONTROL,'O',IDM_OPEN_PROJECT},{FVIRTKEY|FCONTROL,'S',IDM_SAVE_PROJECT},{FVIRTKEY|FCONTROL,'I',IDM_IMPORT_DATA},{FVIRTKEY|FCONTROL,'E',IDM_EXPORT_DATA},{FVIRTKEY,VK_F1,IDM_HELP}};

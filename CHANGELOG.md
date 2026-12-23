@@ -1,4 +1,10 @@
-## [1.7.0] - 2026-12-23
+## [1.8.0] - 2026-12-24
+
+### Release
+- Publish the current GKE workspace as version 1.8.0, including the explicit central-concept anchor and two-hop focus workflow.
+- Add a version-matched native Windows executable, sanitized source archive, and SHA-256 checksums to the GitHub Release.
+- Keep Web and Android workspace assets synchronized and advance the Android package version to 1.8.0.
+
 
 ### Added
 - Semantic node colours for hubs, connector nodes, peripheral nodes and isolated nodes.
