@@ -1,0 +1,108 @@
+name: Expand GKE source tree
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/unpack-source.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gke-source-tree-expansion
+  cancel-in-progress: false
+
+jobs:
+  expand:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Validate source archive
+        run: |
+          python - <<'PY'
+          from pathlib import PurePosixPath
+          from zipfile import ZipFile
+          from stat import S_ISLNK
+
+          archive = "GKE-Source-v1.7.0.zip"
+          excluded_parts = {
+              ".git", ".venv", "__pycache__", "node_modules", "raw",
+              "processed", "state", "checkpoints", "logs", "build", "dist"
+          }
+          excluded_suffixes = {
+              ".pyc", ".pyo", ".o", ".obj", ".exe", ".apk", ".aab",
+              ".dll", ".so", ".dylib", ".db", ".sqlite"
+          }
+          excluded_names = {
+              ".env", ".env.local", ".env.production", ".env.development",
+              "secrets.json", "credentials.json"
+          }
+
+          with ZipFile(archive) as z:
+              bad = []
+              files = [i for i in z.infolist() if not i.is_dir()]
+              for info in files:
+                  path = PurePosixPath(info.filename)
+                  mode = info.external_attr >> 16
+                  name = path.name.lower()
+                  if path.is_absolute() or ".." in path.parts or S_ISLNK(mode):
+                      bad.append(info.filename)
+                  if any(part in excluded_parts for part in path.parts):
+                      bad.append(info.filename)
+                  if path.suffix.lower() in excluded_suffixes or name in excluded_names:
+                      bad.append(info.filename)
+                  if name.endswith(".env") or name.startswith(".env."):
+                      bad.append(info.filename)
+                  if any(word in name for word in ("secret", "credential", "private_key", "access_token")):
+                      bad.append(info.filename)
+              if bad:
+                  raise SystemExit("Archive contains disallowed paths/files: " + ", ".join(sorted(set(bad))))
+              required = {"README.md", "LICENSE", "pyproject.toml", "web/index.html", "src/gke/cli.py"}
+              names = {i.filename for i in files}
+              missing = required - names
+              if missing:
+                  raise SystemExit("Archive is incomplete; missing: " + ", ".join(sorted(missing)))
+              if len(files) != 114:
+                  raise SystemExit(f"Expected the reviewed 114-file archive; got {len(files)} files.")
+              print(f"Validated {len(files)} files, {sum(i.file_size for i in files):,} uncompressed bytes.")
+          PY
+
+      - name: Expand source files into repository folders
+        run: |
+          python - <<'PY'
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          archive = Path("GKE-Source-v1.7.0.zip")
+          destination = Path("/tmp/gke-source-expanded")
+          destination.mkdir(parents=True, exist_ok=True)
+          with ZipFile(archive) as z:
+              z.extractall(destination)
+          print(f"Extracted {sum(1 for p in destination.rglob('*') if p.is_file())} files.")
+          PY
+          cp -a /tmp/gke-source-expanded/. .
+          rm GKE-Source-v1.7.0.zip
+
+      - name: Commit expanded source tree
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No source-tree changes to commit."
+          else
+            git commit -m "Expand GKE v1.7.0 source into repository tree"
+            git push origin HEAD:main
+          fi
+
+      - name: Start CI and Pages deployments for the expanded tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run ci.yml --ref main
+          gh workflow run pages.yml --ref main
