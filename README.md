@@ -50,7 +50,7 @@ The current Windows client is a **standalone native Win32 application**. It does
 - **Architecture:** x86 (32-bit PE; intended for 32-bit and 64-bit Windows)
 - **Compatibility baseline:** Windows 7 SP1 and later
 
-Download the executable from [GitHub Releases](https://github.com/salarnaderpour13-eng/global-knowledge-engine/releases).
+This v1.7.0 release currently provides the sanitized source package; a prebuilt Windows executable is not attached. To build the native client, follow the instructions in [windows/README.md](windows/README.md).
 
 | Application area | Purpose |
 | --- | --- |
@@ -80,7 +80,7 @@ Windows 7 network connectivity may require current servicing updates and TLS 1.2
 
 ### Windows
 
-The simplest route is to download the current executable from [GKE Releases](https://github.com/salarnaderpour13-eng/global-knowledge-engine/releases).
+The v1.7.0 Release currently provides the source archive, not a prebuilt Windows executable. Follow [windows/README.md](windows/README.md) to build the native client from source.
 
 ### Python research pipeline
 
