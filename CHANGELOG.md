@@ -7,6 +7,8 @@
 - Manual node positioning with device-local workspace persistence, explicit save and layout reset.
 - A selected-node explanation panel based on available metadata, corpus frequency, source coverage and strongest co-occurrences; it clearly states when no sourced definition is available.
 - A paired analysis view showing selected-node evidence beside a whole-network overview that updates with graph filters; separates corpus prevalence from structural centrality and reports strongest co-occurrences and visible network density.
+- An explicit central-concept anchor, visually distinct from degree-based structural hubs; search establishes the anchor, and users can set the selected node as the centre.
+- A two-hop neighbourhood focus mode with stronger visual emphasis for anchor-adjacent edges and weight-scaled edge thickness.
 - Matching Web and Android graph workspace controls and styling.
 
 ### Research integrity

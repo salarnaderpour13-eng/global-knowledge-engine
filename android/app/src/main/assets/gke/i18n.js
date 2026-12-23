@@ -341,7 +341,12 @@ Object.assign(faToEn,{
 "با انتخاب هر گره، تحلیل آن در کنار نمای کلی شبکه به‌روزرسانی می‌شود.":"Selecting a node updates its analysis alongside the overall network view.",
 "بر پایهٔ دادهٔ فعلی":"Based on current data",
 "تحلیل گرهٔ انتخاب‌شده":"Selected node analysis",
-"کلیت موضوع / شبکه":"Overall topic / network"
+"کلیت موضوع / شبکه":"Overall topic / network",
+"هاب ساختاری":"Structural hub",
+"◎ تعیین گرهٔ منتخب به‌عنوان مرکز":"◎ Set selected node as centre",
+"تمرکز روی همسایگی: خاموش":"Focus neighbourhood: off",
+"تمرکز روی همسایگی: روشن":"Focus neighbourhood: on",
+"مرکز مشخص نشده است":"No central concept set"
 });
 window.GKE_I18N={setLanguage,getLanguage:()=>currentLanguage,init,translateTree};
 if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",init,{once:true});
