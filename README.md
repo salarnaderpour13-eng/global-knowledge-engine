@@ -13,6 +13,7 @@ Its long-term objective is to help researchers discover connections between conc
 ## Contents
 
 - [What GKE does](#what-gke-does)
+- [Repository layout](#repository-layout)
 - [Windows application](#windows-application)
 - [Getting started](#getting-started)
 - [Importing and managing a project](#importing-and-managing-a-project)
@@ -41,6 +42,24 @@ GKE combines a desktop research workspace with a source-aware data pipeline.
 - Explores historical presence, source coverage, languages, regions, and evidence-review status.
 - Maintains review queues for claim candidates and supporting source material.
 - Supports multilingual metadata and translation-review workflows.
+
+## Repository layout
+
+The repository contains the working source tree directly; the project is no longer available only as a ZIP archive.
+
+| Path | Purpose |
+| --- | --- |
+| `src/gke/` | Python research pipeline, ingestion, analysis, evidence and graph engines. |
+| `tests/` | Unit tests, connector tests and test fixtures. |
+| `web/` | Browser-based GKE interface and dashboard data. |
+| `android/` | Android client and its bundled web assets. |
+| `windows/` | Native Windows application source and resources. |
+| `data/reference/` | Reviewed public reference taxonomies and metadata snapshots. |
+| `docs/` | Architecture, research protocol, historical coverage and data dictionary. |
+| `scripts/` | Build, validation, packaging and maintenance utilities. |
+| `.github/workflows/` | Continuous integration, release builds and Pages deployment. |
+
+For Python development, start with `pyproject.toml`, `requirements.txt`, and [CONTRIBUTING.md](CONTRIBUTING.md). The web application can be inspected from `web/index.html`; its live deployment is available through [GitHub Pages](https://salarnaderpour13-eng.github.io/global-knowledge-engine/).
 
 ## Windows application
 
