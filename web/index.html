@@ -16,7 +16,7 @@
   <meta name="twitter:description" content="An open-source research workspace for cross-disciplinary, multilingual and historical knowledge exploration.">
   <link rel="canonical" href="https://salarnaderpour13-eng.github.io/global-knowledge-engine/">
   <title>Global Knowledge Engine (GKE) — Open Research Workspace</title>
-  <link rel="stylesheet" href="./styles.css?v=9">
+  <link rel="stylesheet" href="./styles.css?v=11">
 </head>
 <body>
 <div class="startup-splash" id="splashScreen" role="status" aria-live="polite">
@@ -87,6 +87,7 @@
     <div class="top-actions toolbar-actions" aria-label="Workspace toolbar">
       <button class="toolbar-button" id="saveWorkspace">Save</button>
       <button class="toolbar-button" id="saveWorkspaceAs">Save as</button>
+      <button class="toolbar-button" id="researchButton" title="Open research notebook">Research</button>
       <button class="toolbar-button" id="helpButton">Help</button>
       <button class="toolbar-button donate-tool" id="donateButton">Donate</button>
       <label class="language-control" title="Interface language">
@@ -216,6 +217,11 @@
           </div>
           <div class="graph-stats-inline"><span><i class="legend-node"></i><b id="graphNodeCount">—</b> گره</span><span><i class="legend-edge"></i><b id="graphEdgeCount">—</b> رابطه</span></div>
         </div>
+        <div class="graph-layout-tools">
+          <label class="layout-select"><span>چیدمان پیش‌فرض</span><select id="layoutPreset" aria-label="انتخاب چیدمان گراف"><option value="force">نیرویی / خودکار</option><option value="radial">شعاعی</option><option value="circle">دایره‌ای</option><option value="grid">شبکه‌ای</option><option value="hierarchy">سلسله‌مراتبی</option><option value="concentric">حلقه‌ای</option><option value="custom">چیدمان دستی</option></select></label>
+          <span class="layout-hint">گره‌ها را بکشید و جابه‌جا کنید؛ تغییرات روی همین دستگاه ذخیره می‌شود.</span>
+          <div class="layout-actions"><button class="quiet-action" id="saveGraphWorkspace" type="button">ذخیرهٔ فضای کار</button><button class="quiet-action" id="resetGraphLayout" type="button">بازنشانی چیدمان</button></div>
+        </div>
         <div class="graph-stage">
           <div class="graph-grid"></div>
           <canvas id="graphCanvas" aria-label="گراف تعاملی مفاهیم"></canvas>
@@ -234,13 +240,23 @@
           <div class="graph-loading" id="graphLoading">در حال آماده‌سازی گراف…</div>
         </div>
         <div class="graph-legend">
-          <span><i class="legend-node cyan-fill"></i> مفهوم</span>
-          <span><i class="legend-node halo-fill"></i> گرهٔ منتخب</span>
+          <span><i class="legend-node hub-fill"></i> مرکزی</span>
+          <span><i class="legend-node bridge-fill"></i> میان‌پیوند</span>
+          <span><i class="legend-node peripheral-fill"></i> پیرامونی</span>
+          <span><i class="legend-node isolated-fill"></i> بی‌پیوند</span>
+          <span><i class="legend-node halo-fill"></i> منتخب</span>
           <span><i class="legend-line"></i> هم‌وقوعی در یک رکورد</span>
           <span class="legend-spacer"></span>
           <span class="muted" id="graphMethod">روش رتبه‌بندی: —</span>
         </div>
         <div class="method-note"><b>تفسیر رابطه:</b> هم‌وقوعی دو مفهوم در یک رکورد، به‌تنهایی به معنای علیت، تأثیر تاریخی، استنتاج یا تأیید علمی نیست. <span id="edgeMeaning"></span></div>
+        <section class="topic-analysis" aria-labelledby="topicAnalysisTitle">
+          <div class="topic-analysis-heading"><div><div class="eyebrow">EVIDENCE-BASED INTERPRETATION</div><h2 id="topicAnalysisTitle">تحلیل گره و تصویر کلی موضوع</h2><p>با انتخاب هر گره، تحلیل آن در کنار نمای کلی شبکه به‌روزرسانی می‌شود.</p></div><span class="analysis-live-tag">بر پایهٔ دادهٔ فعلی</span></div>
+          <div class="topic-analysis-grid">
+            <article class="analysis-card node-analysis-card"><div class="analysis-card-heading"><h3>تحلیل گرهٔ انتخاب‌شده</h3><span class="analysis-card-mark">◈</span></div><div id="nodeAnalysisContent" class="analysis-card-content"><p class="analysis-placeholder">برای مشاهدهٔ تحلیل، یک گره را انتخاب کنید.</p></div></article>
+            <article class="analysis-card global-analysis-card"><div class="analysis-card-heading"><h3>کلیت موضوع / شبکه</h3><span class="analysis-card-mark">◎</span></div><div id="globalAnalysisContent" class="analysis-card-content"><p class="analysis-placeholder">نمای کلی پس از بارگذاری گراف ساخته می‌شود.</p></div></article>
+          </div>
+        </section>
       </section>
 
       <section class="view" id="view-history">
@@ -354,7 +370,13 @@
       <div class="selected-concept" id="selectedConcept">
         <div class="selected-icon">◈</div><div><span>مفهوم منتخب</span><strong>در حال بارگذاری…</strong></div>
       </div>
+      <div class="node-description" id="conceptDescription">شرح مبتنی بر شواهد پیکره پس از انتخاب گره نمایش داده می‌شود.</div>
       <div class="inspector-metrics" id="inspectorMetrics"></div>
+      <div class="inspector-actions">
+        <button class="quiet-action" id="saveSelectedConcept" type="button" aria-pressed="false">☆ Save concept</button>
+        <button class="quiet-action" id="compareSelectedConcept" type="button">⇄ Compare</button>
+      </div>
+      <div class="inspector-section network-structure-section"><div class="section-row"><h3>Network structure</h3><span class="subtle-count">descriptive</span></div><div class="network-metrics" id="networkMetrics"></div><p class="network-metric-note">Graph structure only; not a measure of scientific quality, truth or historical influence.</p></div>
       <div class="inspector-section"><div class="section-row"><h3>ارتباط‌های نزدیک</h3><span class="subtle-count" id="neighborCount">—</span></div><div id="neighbors" class="neighbor-list"></div></div>
       <div class="inspector-section"><div class="section-row"><h3>پوشش منبعی</h3></div><div id="sourceCoverage"></div></div>
       <div class="inspector-section"><div class="section-row"><h3>تفسیر داده</h3></div><div class="inspector-note" id="inspectorNote">هر رابطه باید در متن منبع و زمینهٔ رشته‌ای خود بررسی شود.</div></div>
@@ -362,7 +384,7 @@
     </aside>
   </div>
   <footer class="statusbar">
-    <div><span class="status-dot"></span><span id="footerState">آماده</span><span class="footer-divider">·</span><span>GKE Workspace 1.5.0</span></div>
+    <div><span class="status-dot"></span><span id="footerState">آماده</span><span class="footer-divider">·</span><span>GKE Workspace 1.7.0</span></div>
     <div><span id="footerCounts">—</span><span class="footer-divider">·</span><span>DATA PROVENANCE ENABLED</span></div>
   </footer>
 </div>
@@ -425,10 +447,32 @@
   </section>
 </div>
 
+<div class="modal-backdrop" id="researchModal" hidden>
+  <section class="modal-card research-modal" role="dialog" aria-modal="true" aria-labelledby="researchTitle">
+    <div class="modal-head">
+      <div><span class="eyebrow">PERSONAL RESEARCH</span><h2 id="researchTitle">Research notebook</h2><p class="research-subtitle">Saved concepts and side-by-side comparison · stored on this device</p></div>
+      <div class="research-head-actions"><button class="quiet-action" id="importResearchNotebook" type="button">Import notebook</button><button class="quiet-action" id="exportResearchNotebook" type="button">Export notebook</button><input id="importResearchFile" type="file" accept=".json,application/json" hidden><button class="mini-icon" id="closeResearchModal" aria-label="Close research notebook">×</button></div>
+    </div>
+    <div class="research-desk-grid">
+      <section class="research-desk-section">
+        <div class="section-row"><h3>Saved concepts</h3><span class="subtle-count" id="savedConceptCount">0 saved</span></div>
+        <div id="researchSavedList" class="research-saved-list"><p class="research-empty">Save a concept from the inspector to start a notebook.</p></div>
+      </section>
+      <section class="research-desk-section research-compare-section">
+        <div class="section-row"><h3>Compare two concepts</h3><span class="subtle-count">same loaded graph</span></div>
+        <label class="research-select-field">Concept A<select id="compareConceptA"><option value="">Choose a concept</option></select></label>
+        <label class="research-select-field">Concept B<select id="compareConceptB"><option value="">Choose a second concept</option></select></label>
+        <div id="researchCompareResult" class="research-compare-result"><p class="research-empty">Select two concepts to compare their corpus metrics and shared neighbours.</p></div>
+      </section>
+    </div>
+    <p class="research-footnote">Notes and saved concepts remain in this browser or app installation. Export a notebook JSON file to keep a backup or move it to another device.</p>
+  </section>
+</div>
+
 <div class="toast-region" id="toastRegion" aria-live="polite"></div>
 <script src="./data/gke-dashboard.js?v=3"></script>
-<script src="./i18n.js?v=4"></script>
-<script src="./app.js?v=10"></script>
+<script src="./i18n.js?v=6"></script>
+<script src="./app.js?v=12"></script>
 <script src="./toolbar.js?v=3"></script>
 </body>
 </html>

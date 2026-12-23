@@ -100,7 +100,7 @@ Object.assign(faToEn,{
 "مهم:":"Important:",
 " کلید درگاه GKE یک کلید API مدل هوش مصنوعی نیست. این کلید برای پردازش گراف ابری GKE استفاده می‌شود. کلیدهای ارائه‌دهنده به‌صورت جداگانه در بخش ":" A GKE gateway key is not an AI model-provider API key. It is used for GKE cloud graph processing. Provider keys are configured separately in ",
 "مدل‌های هوش مصنوعی":"AI Models",
-"فضای کاری GKE ۱.۵.۰":"GKE Workspace 1.5.0",
+"فضای کاری GKE ۱.۵.۰":"GKE Workspace 1.6.0",
 "داده‌ها آماده‌اند":"Data ready",
 "آماده":"Ready",
 "پوشش منبعی":"Source coverage",
@@ -146,6 +146,61 @@ Object.assign(enToFa,{
 "Connect GKE":"اتصال به GKE",
 "Demo mode · local snapshot":"حالت دمو · دادهٔ محلی",
 "DEMO · local only":"دمو · فقط محلی"
+});
+Object.assign(enToFa,{
+"Research":"پژوهش",
+"1 saved":"۱ مورد ذخیره‌شده",
+"Research notebook":"دفترچهٔ پژوهش",
+"Import notebook":"درون‌ریزی دفترچه",
+"Saved concepts and side-by-side comparison · stored on this device":"مفاهیم ذخیره‌شده و مقایسهٔ کنارهم · ذخیره‌شده روی این دستگاه",
+"Concept A":"مفهوم اول",
+"Concept B":"مفهوم دوم",
+"total neighbours":"همسایهٔ کل",
+"Saved concepts":"مفاهیم ذخیره‌شده",
+"Compare two concepts":"مقایسهٔ دو مفهوم",
+"same loaded graph":"در گراف بارگذاری‌شده",
+"Export notebook":"خروجی دفترچه",
+"Save concept":"ذخیرهٔ مفهوم",
+"Save concept to research notebook":"ذخیرهٔ مفهوم در دفترچهٔ پژوهش",
+"Remove from research notebook":"حذف از دفترچهٔ پژوهش",
+"Saved":"ذخیره‌شده",
+"In comparison":"در مقایسه",
+"Compare":"مقایسه",
+"Degree":"درجه",
+"PageRank × 1,000":"پیج‌رنک × ۱۰۰۰",
+"Clustering":"خوشه‌بندی محلی",
+"Network structure":"ساختار شبکه",
+"descriptive":"توصیفی",
+"Graph structure only; not a measure of scientific quality, truth or historical influence.":"فقط ساختار گراف را توصیف می‌کند؛ سنجهٔ کیفیت علمی، حقیقت یا تأثیر تاریخی نیست.",
+"Choose a concept":"یک مفهوم انتخاب کنید",
+"Choose a second concept":"مفهوم دوم را انتخاب کنید",
+"shared neighbours":"همسایهٔ مشترک",
+"total neighbours":"همسایهٔ کل",
+"SHARED NEIGHBOURS":"همسایه‌های مشترک",
+"Private note: question, source to check, or interpretation…":"یادداشت شخصی: پرسش، منبع نیازمند بررسی یا تفسیر…",
+"Note":"یادداشت",
+"No saved concepts yet. Use “Save concept” in the inspector.":"هنوز مفهومی ذخیره نشده است. از گزینهٔ «ذخیرهٔ مفهوم» در پنل کناری استفاده کنید.",
+"Save a concept from the inspector to start a notebook.":"برای شروع دفترچه، یک مفهوم را از پنل کناری ذخیره کنید.",
+"Select two concepts to compare their corpus metrics and shared neighbours.":"دو مفهوم را برای مقایسهٔ شاخص‌های پیکره و همسایه‌های مشترک انتخاب کنید.",
+"Choose two different concepts to see their comparison.":"برای دیدن مقایسه، دو مفهوم متفاوت انتخاب کنید.",
+"Choose two different concepts.":"دو مفهوم متفاوت انتخاب کنید.",
+"One concept is outside the currently loaded graph. Load the relevant graph or choose another concept.":"یکی از مفاهیم در گراف فعلی نیست. گراف مرتبط را بارگذاری یا مفهوم دیگری انتخاب کنید.",
+"No shared neighbours in this graph snapshot.":"در این تصویر گراف همسایهٔ مشترکی وجود ندارد.",
+"Concept saved to your notebook.":"مفهوم در دفترچهٔ شما ذخیره شد.",
+"Concept removed from notebook.":"مفهوم از دفترچه حذف شد.",
+"Concept added to comparison.":"مفهوم به مقایسه افزوده شد.",
+"Concept removed from comparison.":"مفهوم از مقایسه حذف شد.",
+"This concept is not present in the current graph.":"این مفهوم در گراف فعلی وجود ندارد.",
+"Notebook save failed: ":"ذخیرهٔ دفترچه ناموفق بود: ",
+"Research notebook exported.":"خروجی دفترچهٔ پژوهش آماده شد.",
+"Notes and saved concepts remain in this browser or app installation. Export a notebook JSON file to keep a backup or move it to another device.":"یادداشت‌ها و مفاهیم ذخیره‌شده فقط در همین مرورگر یا نصب برنامه باقی می‌مانند. برای پشتیبان‌گیری یا انتقال به دستگاه دیگر، فایل JSON دفترچه را خروجی بگیرید.",
+"Counts and network metrics describe this loaded snapshot only. They do not establish causality, influence or scientific validity.":"تعدادها و سنجه‌های شبکه فقط همین دادهٔ بارگذاری‌شده را توصیف می‌کنند؛ علیت، تأثیر یا اعتبار علمی را اثبات نمی‌کنند.",
+"Personal research":"پژوهش شخصی",
+"Personal note":"یادداشت شخصی",
+"Co-occurrence records":"اسناد هم‌رخداد",
+"Source coverage":"پوشش منابع",
+"Corpus frequency":"فراوانی در پیکره",
+"Source-balanced score":"امتیاز متوازن منبع"
 });
 for (const [fa,en] of Object.entries(faToEn)) if (!enToFa[en]) enToFa[en]=fa;
 Object.assign(enToFa,{
@@ -278,6 +333,16 @@ function init() {
   });
   observer.observe(document.body,{subtree:true,childList:true,characterData:true});
 }
+Object.assign(faToEn,{
+"چیدمان پیش‌فرض":"Layout preset","انتخاب چیدمان گراف":"Select graph layout","نیرویی / خودکار":"Force-directed","شعاعی":"Radial","دایره‌ای":"Circular","شبکه‌ای":"Grid","سلسله‌مراتبی":"Hierarchical","حلقه‌ای":"Concentric","چیدمان دستی":"Manual layout","ذخیرهٔ فضای کار":"Save workspace","بازنشانی چیدمان":"Reset layout","مرکزی":"Hub","میان‌پیوند":"Connector","پیرامونی":"Peripheral","بی‌پیوند":"Isolated","منتخب":"Selected","شرح مبتنی بر شواهد پیکره پس از انتخاب گره نمایش داده می‌شود.":"Evidence-based node notes appear here after you select a node.","گره‌ها را بکشید و جابه‌جا کنید؛ تغییرات روی همین دستگاه ذخیره می‌شود.":"Drag nodes to edit the workspace; changes are stored on this device."
+});
+Object.assign(faToEn,{
+"تحلیل گره و تصویر کلی موضوع":"Node analysis and overall topic view",
+"با انتخاب هر گره، تحلیل آن در کنار نمای کلی شبکه به‌روزرسانی می‌شود.":"Selecting a node updates its analysis alongside the overall network view.",
+"بر پایهٔ دادهٔ فعلی":"Based on current data",
+"تحلیل گرهٔ انتخاب‌شده":"Selected node analysis",
+"کلیت موضوع / شبکه":"Overall topic / network"
+});
 window.GKE_I18N={setLanguage,getLanguage:()=>currentLanguage,init,translateTree};
 if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",init,{once:true});
 else init();

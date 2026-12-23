@@ -1,3 +1,26 @@
+## [1.7.0] - 2026-12-23
+
+### Added
+- Semantic node colours for hubs, connector nodes, peripheral nodes and isolated nodes.
+- Collision-aware graph labels with a zoom-sensitive label budget and stronger text contrast.
+- Six preset graph layouts: force-directed, radial, circular, grid, hierarchical and concentric.
+- Manual node positioning with device-local workspace persistence, explicit save and layout reset.
+- A selected-node explanation panel based on available metadata, corpus frequency, source coverage and strongest co-occurrences; it clearly states when no sourced definition is available.
+- A paired analysis view showing selected-node evidence beside a whole-network overview that updates with graph filters; separates corpus prevalence from structural centrality and reports strongest co-occurrences and visible network density.
+- Matching Web and Android graph workspace controls and styling.
+
+### Research integrity
+- Node colour represents network degree tiers, not a guessed scientific discipline or ontology category.
+- Automatically generated node notes summarize corpus evidence and do not invent standalone definitions.
+
+## [1.6.0] - 2026-12-23
+
+### Added
+- Local research notebook for saved concepts and per-concept private notes, with JSON import/export.
+- Side-by-side comparison of two concepts using corpus measures, graph metrics and shared neighbours.
+- Local weighted PageRank and local clustering coefficient metrics, explicitly labelled as descriptive graph structure.
+- More minimal toolbar, compact inspector actions and a single research desk for personal workflow tools.
+
 ## [Unreleased] - 2026-12-23
 
 ### Added

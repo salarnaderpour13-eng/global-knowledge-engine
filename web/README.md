@@ -1,4 +1,4 @@
-# GKE Web Workspace 1.5.0
+# GKE Web Workspace 1.6.0
 
 English-first workspace for unboxDevelopersClub | Global Knowledge Engine, with a Persian interface option.
 
@@ -38,6 +38,15 @@ The bundled graph currently has 1,000 concept nodes and 1,125 metadata co-occurr
 
 These metrics come from different reports and are not additive. The current graph is not a complete graph of all works or human knowledge.
 
+
+## Personal research workflow (1.6)
+
+- Save concepts from the inspector into a device-local research notebook.
+- Add per-concept notes; notes and saved concepts remain in the browser/app storage and are not sent to GKE.
+- Compare two concepts side-by-side using corpus frequency, source coverage, source-balanced score, graph degree, weighted PageRank, local clustering and shared neighbours.
+- Import or export the notebook as JSON for backup or transfer.
+- Graph metrics describe only the loaded network snapshot. They do not establish causal, historical or scientific influence. The existing edge semantics remain metadata co-occurrence, not evidence of causation.
+
 ## Run locally
 
     python3 scripts/build_dashboard_data.py
@@ -66,3 +75,9 @@ Rebuild data and platform assets with:
 - Source/category counts may overlap; the regional panel uses source-provided labels, not geocoded coordinates.
 - The 287 claim candidates are heuristic sentences, not validated propositions. Claim linking, evidence polarity and study-quality/risk-of-bias assessment are not yet performed.
 - The workspace is not yet a full autonomous AI research agent. It has a provider registry and prompt playground, while multi-source research workflows, citations and systematic evidence synthesis remain future work.
+
+## Graph workspace editing (1.7.0)
+
+The graph canvas supports force-directed, radial, circular, grid, hierarchical and concentric presets. Choose a preset from the layout selector, then drag individual nodes to create a manual layout. Manual positions and the selected layout are stored locally in the browser on that device; use **Save workspace** to confirm, or **Reset layout** to discard manual positions.
+
+Node colours indicate network-degree tiers (hub, connector, peripheral and isolated). Labels are collision-aware and their density changes with zoom. Selecting a node opens an evidence summary using its corpus frequency, source coverage and strongest co-occurring concepts. The paired analysis area shows the selected node beside an overview of the currently visible network; the overview refreshes with search and graph filters and distinguishes source-balanced corpus prevalence from structural hub position. Network density and strongest co-occurrences are descriptive metadata statistics, not proof of causality or conceptual influence. Where no source-provided definition exists, GKE states that limitation instead of generating a definition.

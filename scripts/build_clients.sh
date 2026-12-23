@@ -19,7 +19,7 @@ export PATH="$JAVA_HOME/bin:$(dirname "$GRADLE_BIN"):$PATH"
 
 "$GRADLE_BIN" -p android clean assembleDebug --offline --no-daemon
 mkdir -p dist
-cp android/app/build/outputs/apk/debug/app-debug.apk dist/GKE-Mobile-v1.5.0.apk
+cp android/app/build/outputs/apk/debug/app-debug.apk dist/GKE-Mobile-v1.6.0.apk
 
 bash scripts/build_windows_native.sh
 
