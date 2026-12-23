@@ -1,3 +1,10 @@
+## [Unreleased] - 2026-12-23
+
+### Added
+- Limited offline demo entry without a GKE or AI-provider API key.
+- Demo graph capped at 100 concepts and 250 links from the bundled snapshot; cloud graph jobs and external AI model requests are disabled in demo mode.
+- Persistent demo-mode banner with a direct path to GKE connection settings.
+
 # Changelog
 
 Notable user-facing changes are recorded here. Dates use ISO 8601.
