@@ -174,6 +174,12 @@ kbd{font-size:10px;color:#7790a4;border:1px solid var(--line2);border-radius:5px
 .history-detail{display:flex;flex-direction:column;gap:11px}
 .record-name{font-size:13px;line-height:1.8;color:#e1f4fb;font-weight:600}
 .record-category{display:inline-flex;align-self:flex-start;border-radius:5px;padding:4px 7px;background:rgba(104,217,231,.1);color:#91dce5;font-size:9px}
+.record-interpretation-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border:1px solid rgba(104,217,231,.2);border-radius:7px;background:rgba(25,57,73,.22)}
+.record-interpretation-head label{font-size:9px;color:#b8dce7;font-weight:600}
+.record-interpretation-head select{max-width:58%;min-width:0;height:29px;padding:0 8px;border:1px solid rgba(104,217,231,.28);border-radius:6px;background:#0b1723;color:#e6f8ff;font-size:9px;outline:none}
+.record-interpretation-head select:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(104,217,231,.12)}
+.record-category-context,.record-explain-label{font-size:8px;color:#7896aa;line-height:1.7}
+.record-explain-label{color:#9ec8d6;font-weight:600;margin-bottom:-7px}
 .record-meta{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .record-meta div{padding:7px;background:#0c1723;border-radius:6px}
 .record-meta span{display:block;color:#71889b;font-size:8px;margin-bottom:4px}
