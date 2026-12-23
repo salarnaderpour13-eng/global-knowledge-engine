@@ -120,7 +120,33 @@ Object.assign(faToEn,{
 "کلیدهای کاربران به‌صورت هش‌شده نگهداری می‌شوند و هر حساب سهمیهٔ جداگانه دارد. کلید را در گفت‌وگو، تصویر یا مخزن عمومی قرار ندهید. در Android ذخیره‌سازی اتصال با Android Keystore انجام می‌شود؛ نسخهٔ وب کلید را فقط در نشست جاری نگه می‌دارد. لغو حساب برگشت‌پذیر نیست.":"User keys are stored only as hashes, and each account has its own quota. Never place a key in chat, screenshots or public repositories. Android stores connection credentials using Android Keystore; the web version keeps the key only in the current session. Account revocation cannot be undone.",
 "برای استفاده از پردازش ابری می‌توانید مستقیماً در GKE حساب بسازید؛ نیازی به دریافت توکن مدیر یا ثبت‌نام در سرویس دیگری نیست. حساب بدون ایمیل و رمز عبور ساخته می‌شود و فقط یک کلید محرمانه دریافت می‌کنید. کلید را امن نگه دارید؛ فقط هنگام ساخت یا تعویض کلید نمایش داده می‌شود و قابل بازیابی نیست. سهمیهٔ پایه ۲۵ کار پردازش در ماه است.":"Create a GKE account directly to use cloud processing. No operator token or third-party service account is required. Accounts are created without email or password; you receive one private key. Keep it safe: it is shown only when created or rotated and cannot be recovered. The base allowance is 25 jobs per month."
 });
+Object.assign(faToEn,{
+"حالت دمو":"DEMO MODE",
+"نمونهٔ محلی · حداکثر ۱۰۰ مفهوم و ۲۵۰ رابطه · بدون فراخوانی API":"Local sample · up to 100 concepts and 250 links · no API calls",
+"نسخهٔ دمو فقط از دادهٔ نمونهٔ همراه برنامه استفاده می‌کند. جست‌وجو، پیمایش گراف و خروجی محلی فعال‌اند؛ پردازش ابری و درخواست مدل هوش مصنوعی غیرفعال است.":"The demo uses the bundled snapshot only. Local search, graph exploration and exports work; cloud processing and AI model requests stay off.",
+"اتصال به GKE":"Connect GKE",
+"حالت دمو · فقط دادهٔ محلی":"Demo mode · local only",
+"دادهٔ محلی":"Local data",
+"حالت دمو فقط دادهٔ نمونهٔ محلی را نشان می‌دهد. برای پردازش ابری به GKE متصل شوید.":"Demo mode uses local sample data only. Connect GKE to enable cloud processing.",
+"همگام‌سازی گراف ابری در دمو غیرفعال است.":"Cloud graph sync is disabled in the local demo.",
+"حالت دمو محلی است؛ درخواست مدل هوش مصنوعی غیرفعال است.":"Demo mode is local-only. AI model requests are disabled.",
+"حالت دمو محلی است. درخواست مدل هوش مصنوعی غیرفعال است.":"Demo mode is local-only. AI model requests are disabled."
+});
 const enToFa = {};
+Object.assign(enToFa,{
+"Choose how to enter the research workspace: full cloud access with a personal GKE key, or a limited local demo with no API key.":"روش ورود به فضای پژوهش را انتخاب کنید: دسترسی ابری کامل با کلید شخصی GKE یا دمو محدود محلی بدون کلید API.",
+"Full GKE access":"دسترسی کامل GKE",
+"Try limited demo · no API":"اجرای دموی محدود · بدون API",
+"The demo uses the bundled snapshot only: up to 100 concepts and 250 links. Local search, graph exploration and exports work; cloud processing and AI model requests stay off.":"دمو فقط از دادهٔ نمونهٔ همراه برنامه استفاده می‌کند: حداکثر ۱۰۰ مفهوم و ۲۵۰ رابطه. جست‌وجوی محلی، پیمایش گراف و خروجی گرفتن فعال است؛ پردازش ابری و درخواست مدل‌های هوش مصنوعی غیرفعال‌اند.",
+"DEMO MODE":"حالت دمو",
+"Local sample · up to 100 concepts and 250 links · no API calls":"نمونهٔ محلی · حداکثر ۱۰۰ مفهوم و ۲۵۰ رابطه · بدون فراخوانی API",
+"Local sample · ":"نمونهٔ محلی · ",
+" concepts · ":" مفهوم · ",
+" links · cloud and AI calls off":" رابطه · پردازش ابری و هوش مصنوعی غیرفعال",
+"Connect GKE":"اتصال به GKE",
+"Demo mode · local snapshot":"حالت دمو · دادهٔ محلی",
+"DEMO · local only":"دمو · فقط محلی"
+});
 for (const [fa,en] of Object.entries(faToEn)) if (!enToFa[en]) enToFa[en]=fa;
 Object.assign(enToFa,{
 "Select":"انتخاب",

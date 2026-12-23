@@ -103,7 +103,7 @@ function copyText(value,onSuccess) {
   else copyFallback(value,onSuccess);
 }
 function continueWithKey(token) {
-  if(!token)return;$("apiBase").value=GKE_BASE;$("apiToken").value=token;$("saveCloud").click();closeModal("welcomeGate");
+  if(!token)return;window.GKE_DEMO?.deactivate();$("apiBase").value=GKE_BASE;$("apiToken").value=token;$("saveCloud").click();closeModal("welcomeGate");
 }
 async function verifyExistingKey(token) {
   if(!token){setWelcomeStatus("Paste your personal GKE key first.");return;}
@@ -118,7 +118,7 @@ async function verifyExistingKey(token) {
 function revealCreatedKey() {
   const key=$("issuedGkeToken")?.value;if(!key)return;
   $("welcomeIssuedToken").value=key;$("welcomeKeyPanel").hidden=false;
-  const localButton=$("welcomeLocalMode");if(localButton){localButton.disabled=true;localButton.textContent="Save your new key before continuing";}
+  const localButton=$("welcomeDemoMode");if(localButton){localButton.disabled=true;localButton.textContent="Save your new key before continuing";}
   setWelcomeStatus("Account created. Copy your key now; it is shown only once. Your base allowance is 25 cloud jobs per month.");
 }
 async function verifySavedKey(token) {
@@ -153,7 +153,8 @@ function bindToolbar() {
   $("exportPdf")?.addEventListener("click",exportPdf);
   $("exportCanvasJson")?.addEventListener("click",exportCanvasJson);
   $("welcomeRegisterAccount")?.addEventListener("click",()=>{$("registerGkeAccount")?.click();setWelcomeStatus("Creating your personal GKE account…");});
-  $("welcomeLocalMode")?.addEventListener("click",()=>closeModal("welcomeGate"));
+  $("welcomeDemoMode")?.addEventListener("click",()=>{window.GKE_DEMO?.activate();closeModal("welcomeGate");});
+  $("demoConnectButton")?.addEventListener("click",()=>$("cloudButton")?.click());
   $("welcomeCopyToken")?.addEventListener("click",()=>copyText($("welcomeIssuedToken").value,()=>setWelcomeStatus("Key copied. Store it securely before entering.")));
   $("welcomeContinue")?.addEventListener("click",()=>continueWithKey($("welcomeIssuedToken").value));
   $("welcomeUseExisting")?.addEventListener("click",()=>verifyExistingKey($("welcomeExistingToken").value.trim()));
