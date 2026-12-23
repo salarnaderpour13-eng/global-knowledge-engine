@@ -75,3 +75,9 @@ Rebuild data and platform assets with:
 - Source/category counts may overlap; the regional panel uses source-provided labels, not geocoded coordinates.
 - The 287 claim candidates are heuristic sentences, not validated propositions. Claim linking, evidence polarity and study-quality/risk-of-bias assessment are not yet performed.
 - The workspace is not yet a full autonomous AI research agent. It has a provider registry and prompt playground, while multi-source research workflows, citations and systematic evidence synthesis remain future work.
+
+## Graph workspace editing (1.7.0)
+
+The graph canvas supports force-directed, radial, circular, grid, hierarchical and concentric presets. Choose a preset from the layout selector, then drag individual nodes to create a manual layout. Manual positions and the selected layout are stored locally in the browser on that device; use **Save workspace** to confirm, or **Reset layout** to discard manual positions.
+
+Node colours indicate network-degree tiers (hub, connector, peripheral and isolated). Labels are collision-aware and their density changes with zoom. Selecting a node opens an evidence summary using its corpus frequency, source coverage and strongest co-occurring concepts. Where no source-provided definition exists, GKE states that limitation instead of generating a definition.
