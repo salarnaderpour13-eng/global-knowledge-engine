@@ -202,6 +202,8 @@ Project counts and bundled-snapshot counts are kept separate and are not added t
 
 ## AI model connections
 
+For step-by-step instructions and the distinction between provider keys and the GKE gateway token, see [API setup](docs/API_SETUP.md).
+
 The native **AI Models** page supports multiple named provider profiles and a prompt playground.
 
 Supported API styles:
