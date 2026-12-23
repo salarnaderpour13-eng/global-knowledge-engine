@@ -1,3 +1,11 @@
+## [1.6.0] - 2026-12-23
+
+### Added
+- Local research notebook for saved concepts and per-concept private notes, with JSON import/export.
+- Side-by-side comparison of two concepts using corpus measures, graph metrics and shared neighbours.
+- Local weighted PageRank and local clustering coefficient metrics, explicitly labelled as descriptive graph structure.
+- More minimal toolbar, compact inspector actions and a single research desk for personal workflow tools.
+
 ## [Unreleased] - 2026-12-23
 
 ### Added

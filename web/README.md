@@ -1,4 +1,4 @@
-# GKE Web Workspace 1.5.0
+# GKE Web Workspace 1.6.0
 
 English-first workspace for unboxDevelopersClub | Global Knowledge Engine, with a Persian interface option.
 
@@ -37,6 +37,15 @@ Use API keys issued by the provider's official account. Provider usage can incur
 The bundled graph currently has 1,000 concept nodes and 1,125 metadata co-occurrence edges, generated from 86,524 source records under the configured report filters. The unified-corpus summary lists 124,285 canonical works. The historical register contains 1,793 records; the catalogue summary lists 11 source feeds; the evidence queue contains 287 unreviewed claim candidates.
 
 These metrics come from different reports and are not additive. The current graph is not a complete graph of all works or human knowledge.
+
+
+## Personal research workflow (1.6)
+
+- Save concepts from the inspector into a device-local research notebook.
+- Add per-concept notes; notes and saved concepts remain in the browser/app storage and are not sent to GKE.
+- Compare two concepts side-by-side using corpus frequency, source coverage, source-balanced score, graph degree, weighted PageRank, local clustering and shared neighbours.
+- Import or export the notebook as JSON for backup or transfer.
+- Graph metrics describe only the loaded network snapshot. They do not establish causal, historical or scientific influence. The existing edge semantics remain metadata co-occurrence, not evidence of causation.
 
 ## Run locally
 
