@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Source register for historical-presence timelines. Source records are not interchangeable: modern recognition dates do not establish historical origins.",
+  "sources": [
+    {
+      "source_id": "src_drh_sccsr_v1_zenodo_12572187",
+      "name": "Database of Religious History / SCCSR v1",
+      "scope": "Expert-curated religion, tradition, place and text records",
+      "role": "Historical temporal-scope records",
+      "date_semantics": "Source-reported entry interval; not necessarily origin, emergence, first attestation or uninterrupted continuity",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/12572187",
+      "integration_status": "imported",
+      "coverage_caveat": "Bounded expert-curated sample with uneven regional and temporal coverage"
+    },
+    {
+      "source_id": "src_unesco_ich001_cc_by_sa_4_0",
+      "name": "UNESCO Intangible Cultural Heritage List / DataHub ich001",
+      "scope": "Inscribed intangible-heritage elements, safeguarding lists, countries and thesaurus concepts",
+      "role": "Modern cultural safeguarding and inscription events",
+      "date_semantics": "Inscription/listing year only; never historical origin, first attestation or continuous-presence date",
+      "license": "CC BY-SA 4.0 at dataset level; media/item rights require separate verification",
+      "url": "https://data.unesco.org/explore/dataset/ich001/",
+      "api_url": "https://data.unesco.org/api/explore/v2.1/catalog/datasets/ich001/records/",
+      "integration_status": "metadata imported; no full texts or media downloaded",
+      "coverage_caveat": "Contemporary safeguarding register, not a global inventory of all cultures or historical traditions"
+    },
+    {
+      "source_id": "src_stanford_encyclopedia_philosophy",
+      "name": "Stanford Encyclopedia of Philosophy",
+      "scope": "Expert-maintained, peer-reviewed philosophy reference entries",
+      "role": "Scholarly reference and candidate authority for philosophy entity research",
+      "date_semantics": "Entry publication/revision dates are not dates of the philosophical school or idea",
+      "license": "Open access with distribution rights limited by SEP terms; do not bulk reproduce entries",
+      "url": "https://plato.stanford.edu/about.html",
+      "integration_status": "registered for curated research; no bulk import",
+      "coverage_caveat": "Dynamic, editorially maintained reference work; not a complete census of philosophical traditions"
+    },
+    {
+      "source_id": "src_internet_encyclopedia_philosophy",
+      "name": "Internet Encyclopedia of Philosophy",
+      "scope": "Open-access scholarly peer-reviewed articles on philosophical topics and philosophers",
+      "role": "Scholarly reference and candidate authority for philosophy entity research",
+      "date_semantics": "Article publication/revision dates are not dates of the philosophical school or idea",
+      "license": "Free access does not itself grant bulk redistribution or republication rights; retain links and bibliographic metadata only unless terms permit more",
+      "url": "https://iep.utm.edu/home/about/",
+      "integration_status": "registered for curated research; no bulk import",
+      "coverage_caveat": "Editorially selected reference articles, not a complete global inventory"
+    }
+  ],
+  "date_model": [
+    "origin_or_formation",
+    "earliest_attestation",
+    "active_or_recorded_interval",
+    "text_composition",
+    "manuscript_or_material_witness",
+    "translation",
+    "publication_or_edition",
+    "modern_recognition_or_inscription"
+  ],
+  "policy": "Store source-native date expressions, calendar, precision, uncertainty and evidence separately. Do not collapse different date types into one timeline interval. Unknown and contested dates remain explicit."
+}

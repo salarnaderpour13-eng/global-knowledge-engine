@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "global-knowledge-engine"
+version = "1.7.0"
+description = "Auditable cross-disciplinary scholarly mapping and evidence synthesis scaffold"
+requires-python = ">=3.10"
+dependencies = ["requests>=2.31,<3"]
+
+[project.scripts]
+gke = "gke.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

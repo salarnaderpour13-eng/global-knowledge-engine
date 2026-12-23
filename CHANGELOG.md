@@ -1,0 +1,32 @@
+# Changelog
+
+Notable user-facing changes are recorded here. Dates use ISO 8601.
+
+## 1.7.0 — 2026-12-23
+
+### Added
+- Project Knowledge Graph page in the native Windows application.
+- Background graph rebuild from imported and manually entered project records.
+- Separate provenance classes for source-provided keywords and text-derived title/abstract candidates.
+- Supporting project record IDs on concept nodes and document-level co-occurrence edges.
+- Exact normalized-label matching to the bundled graph snapshot without pooling project and snapshot frequencies.
+- Project graph search, minimum edge-frequency filtering, node inspector and JSON/JSONL/CSV/TSV export.
+- Stale-build revision guard: a result computed from an outdated project is not installed.
+- Python project graph module and CLI export to JSON, CSV, GraphML and a publication-year timeline.
+- GitHub Actions CI, tag-based Release workflow, issue templates, contribution/security guidance, source packaging and checksums.
+
+### Changed
+- Versioned Windows settings migrate old startup-page indices to the new navigation layout.
+- Source archive excludes raw harvests, checkpoints, credentials, local configuration and compiled binaries.
+- Native release builds from committed public snapshots when private/full research reports are intentionally absent from a clean checkout.
+
+### Research integrity
+- Text-derived phrases remain candidates rather than verified ontology entries.
+- Co-occurrence remains descriptive and is not interpreted as causality, proof, acceptance or historical influence.
+- Project and bundled snapshot frequency populations remain separate.
+
+### Validation
+- 60 Python unit tests passed in the release workspace.
+- Native Windows PE/source static checks passed.
+- The sanitized source archive was extracted into a clean temporary directory; its Windows executable build and 58-test suite both passed.
+- The executable has not been runtime-tested on a physical Windows installation.

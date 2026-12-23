@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/salarnaderpour13-eng/global-knowledge-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/salarnaderpour13-eng/global-knowledge-engine/actions/workflows/ci.yml)
 [![Latest Release](https://img.shields.io/github/v/release/salarnaderpour13-eng/global-knowledge-engine)](https://github.com/salarnaderpour13-eng/global-knowledge-engine/releases)
-[![License status](https://img.shields.io/badge/license-MIT-green.svg)](#license)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](#license)
 
 **Global Knowledge Engine (GKE)** is a research workspace for collecting, organizing, exploring, and comparing scholarly and historical information across disciplines, languages, periods, and source collections.
 
@@ -50,7 +50,7 @@ The current Windows client is a **standalone native Win32 application**. It does
 - **Architecture:** x86 (32-bit PE; intended for 32-bit and 64-bit Windows)
 - **Compatibility baseline:** Windows 7 SP1 and later
 
-This v1.7.0 release currently provides the sanitized source package; a prebuilt Windows executable is not attached. To build the native client, follow the instructions in [windows/README.md](windows/README.md).
+This v1.7.0 release currently provides the sanitized source package; a prebuilt Windows executable is not attached. To build the native client, follow [windows/README.md](windows/README.md).
 
 | Application area | Purpose |
 | --- | --- |
@@ -347,11 +347,10 @@ Never publish a seed phrase, private key, recovery phrase, or wallet login crede
 
 ## License
 
-The GKE source code in this repository is released under the **MIT License**. See [LICENSE](LICENSE) for the complete terms. The downloadable source package is [GKE-Source-v1.7.0.zip](GKE-Source-v1.7.0.zip).
+The GKE source code in this repository is released under the **MIT License**. See [LICENSE](LICENSE) for the complete terms. The downloadable source package is [GKE v1.7.0 source package](https://github.com/salarnaderpour13-eng/global-knowledge-engine/releases/tag/v1.7.0).
 
 The MIT License applies to the project software. Bundled datasets, snapshots, and third-party materials may be subject to separate provider or source terms; the software license does not grant additional rights to redistribute those materials.
 
 ---
 
 Built by **unboxDevelopersClub**.
-[exit status 0]

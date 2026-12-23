@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090e17">
+  <meta name="description" content="unboxDevelopersClub | Global Knowledge Engine — explore knowledge, concepts and historical connections.">
+  <title>GKE — Global Knowledge Engine</title>
+  <link rel="stylesheet" href="./styles.css?v=6">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand-lockup">
+      <div class="brand-symbol">u<span>/</span></div>
+      <div class="brand-copy">
+        <strong>unboxDevelopersClub</strong>
+        <span>GLOBAL KNOWLEDGE ENGINE</span>
+      </div>
+    </div>
+    <div class="top-search">
+      <span class="search-icon">⌕</span>
+      <input id="globalSearch" type="search" placeholder="جست‌وجو در مفاهیم، آثار و تاریخ..." autocomplete="off">
+      <kbd>Ctrl K</kbd>
+    </div>
+    <div class="top-actions">
+      <span class="workspace-pill"><i></i> فضای پژوهش</span>
+      <button class="icon-button" id="cloudButton" title="تنظیمات اتصال ابری">☁</button>
+      <button class="avatar" title="پروفایل پژوهشگر">G</button>
+    </div>
+  </header>
+
+  <nav class="main-nav" aria-label="ناوبری اصلی">
+    <div class="nav-left">
+      <span class="nav-context">محیط پژوهش</span>
+      <span class="nav-separator">/</span>
+      <strong id="currentBreadcrumb">نقشهٔ دانش جهانی</strong>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-view="graph"><span>◈</span> گراف دانش</button>
+      <button class="nav-tab" data-view="history"><span>◷</span> اطلس تاریخی</button>
+      <button class="nav-tab" data-view="sources"><span>▤</span> پوشش منابع</button>
+      <button class="nav-tab" data-view="evidence"><span>◇</span> ارزیابی شواهد</button>
+      <button class="nav-tab" data-view="models"><span>✦</span> مدل‌های هوش مصنوعی</button>
+    </div>
+    <div class="nav-right">
+      <span class="connection-state" id="connectionState"><i></i> دادهٔ محلی</span>
+      <button class="text-button" id="refreshData">↻ بازخوانی داده</button>
+    </div>
+  </nav>
+
+  <div class="workspace">
+    <aside class="left-sidebar">
+      <div class="sidebar-head">
+        <div>
+          <div class="eyebrow">WORKSPACE</div>
+          <h2>پروژهٔ دانش جهانی</h2>
+        </div>
+        <button class="mini-icon" title="گزینه‌ها">···</button>
+      </div>
+      <div class="sidebar-search"><span>⌕</span><input id="sideSearch" placeholder="یافتن در فضای پژوهش"></div>
+
+      <section class="tree-section">
+        <div class="tree-title"><span>فضاهای کاری</span><button class="mini-icon">＋</button></div>
+        <button class="tree-item selected" data-view="graph"><span class="tree-glyph cyan">◉</span><span>شبکهٔ مفاهیم</span><small>100</small></button>
+        <button class="tree-item" data-view="history"><span class="tree-glyph amber">◷</span><span>تحول تاریخی</span><small>1.8k</small></button>
+        <button class="tree-item" data-view="sources"><span class="tree-glyph blue">▤</span><span>کتابخانهٔ منابع</span><small>11</small></button>
+        <button class="tree-item" data-view="evidence"><span class="tree-glyph violet">◇</span><span>صف بررسی ادعاها</span><small>287</small></button>
+        <button class="tree-item" data-view="models"><span class="tree-glyph cyan">✦</span><span>مدل‌های هوش مصنوعی</span><small id="modelCount">0</small></button>
+      </section>
+
+      <section class="tree-section">
+        <div class="tree-title"><span>طبقه‌بندی دانش</span><button class="mini-icon">⌄</button></div>
+        <div class="tree-branch">
+          <button class="tree-item branch"><span class="chevron">⌄</span><span class="tree-glyph">◌</span><span>علوم و نظریه‌ها</span></button>
+          <button class="tree-item child" data-term="Relativity and Gravitational Theory"><span class="tree-dot"></span><span>نسبیت و گرانش</span></button>
+          <button class="tree-item child" data-term="philosophy"><span class="tree-dot"></span><span>فلسفه</span></button>
+          <button class="tree-item child" data-term="history"><span class="tree-dot"></span><span>تاریخ</span></button>
+        </div>
+        <div class="tree-branch">
+          <button class="tree-item branch"><span class="chevron">⌄</span><span class="tree-glyph">◉</span><span>فرهنگ و سنت‌ها</span></button>
+          <button class="tree-item child" data-view="history"><span class="tree-dot"></span><span>دین و سنت‌های دینی</span></button>
+          <button class="tree-item child" data-view="history"><span class="tree-dot"></span><span>میراث فرهنگی</span></button>
+        </div>
+        <div class="tree-branch">
+          <button class="tree-item branch"><span class="chevron">⌄</span><span class="tree-glyph">⌘</span><span>زبان‌ها</span></button>
+          <button class="tree-item child" data-lang="en"><span class="tree-dot"></span><span>English</span></button>
+          <button class="tree-item child" data-lang="grc"><span class="tree-dot"></span><span>یونانی باستان</span></button>
+          <button class="tree-item child" data-lang="la"><span class="tree-dot"></span><span>لاتین</span></button>
+          <button class="tree-item child" data-lang="fa"><span class="tree-dot"></span><span>فارسی</span></button>
+          <button class="tree-item child" data-lang="zh"><span class="tree-dot"></span><span>چینی</span></button>
+        </div>
+      </section>
+
+      <section class="tree-section source-mini">
+        <div class="tree-title"><span>منابع متصل</span><span class="live-dot"></span></div>
+        <div id="sourceMiniList" class="source-mini-list">
+          <div class="skeleton-line"></div><div class="skeleton-line short"></div><div class="skeleton-line"></div>
+        </div>
+      </section>
+
+      <div class="sidebar-bottom">
+        <div class="storage-label"><span>وضعیت داده‌ها</span><b id="localDataLabel">در حال بارگذاری…</b></div>
+        <div class="storage-track"><i id="storageTrack"></i></div>
+        <small>نمایش داده‌های پردازش‌شدهٔ موجود در پروژه</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="view active" id="view-graph">
+        <div class="view-heading">
+          <div>
+            <div class="eyebrow">KNOWLEDGE MAPPING / 01</div>
+            <h1>گراف دانش</h1>
+            <p>کاوش ساختار مفاهیم و هم‌وقوعی آن‌ها در اسناد موجود</p>
+          </div>
+          <div class="heading-actions">
+            <button class="outline-button" id="fitGraph">⤢ مرکزچین</button>
+            <button class="outline-button" id="exportGraph">⇩ خروجی شبکه</button>
+            <button class="primary-button" id="analyzeCloud">✦ تحلیل درگاه ابری</button>
+          </div>
+        </div>
+        <details class="guide-panel"><summary><span>راهنمای این صفحه</span><b>چطور گراف را بخوانم؟</b></summary><div class="guide-content"><p>۱) روی یک گره کلیک کن تا مفهوم و همسایه‌هایش را در پنل کناری ببینی. ۲) گره‌ها را بکش، روی بوم بکشیدن انجام بده و با چرخ ماوس بزرگ‌نمایی کن. ۳) تعداد گره، حداقل هم‌وقوعی و بازهٔ سال را انتخاب کن؛ سپس «تحلیل درگاه ابری» را بزن. ۴) گره‌های بی‌پیوند را جداگانه فعال کن.</p><p class="guide-warning">هر یال یعنی دو برچسب در یک رکورد هم‌زمان دیده شده‌اند؛ این به معنی رابطهٔ علّی، تأثیر تاریخی یا تأیید علمی نیست.</p></div></details>
+        <div class="graph-toolbar">
+          <div class="filter-group">
+            <label class="filter-field"><span>مفهوم</span><input id="graphSearch" placeholder="برای مثال: philosophy"></label>
+            <label class="filter-field select-field"><span>تعداد گره</span><select id="graphTopK"><option value="100">۱۰۰</option><option value="200">۲۰۰</option><option value="500">۵۰۰</option><option value="1000" selected>۱۰۰۰</option></select></label>
+            <label class="filter-field select-field"><span>حداقل ارتباط</span><select id="edgeThreshold"><option value="1">همهٔ روابط</option><option value="2" selected>۲ سند مشترک</option><option value="10">۱۰ سند مشترک</option><option value="25">۲۵ سند مشترک</option><option value="50">۵۰ سند مشترک</option></select></label>
+            <label class="filter-field year-field"><span>از سال</span><input id="graphStartYear" type="number" value="-600" min="-3000" max="3000" aria-label="از سال"></label>
+            <label class="filter-field year-field"><span>تا سال</span><input id="graphEndYear" type="number" value="2026" min="-3000" max="3000" aria-label="تا سال"></label>
+            <label class="toggle-field"><input type="checkbox" id="labelToggle" checked><span class="toggle-ui"></span> برچسب مفاهیم</label>
+            <label class="toggle-field"><input type="checkbox" id="showIsolated"><span class="toggle-ui"></span> گره‌های بی‌پیوند (<span id="isolatedCount">—</span>)</label>
+          </div>
+          <div class="graph-stats-inline"><span><i class="legend-node"></i><b id="graphNodeCount">—</b> گره</span><span><i class="legend-edge"></i><b id="graphEdgeCount">—</b> رابطه</span></div>
+        </div>
+        <div class="graph-stage">
+          <div class="graph-grid"></div>
+          <canvas id="graphCanvas" aria-label="گراف تعاملی مفاهیم"></canvas>
+          <div class="graph-overlay top-left">
+            <span class="overlay-chip"><i class="live-dot"></i> گراف مبتنی بر دادهٔ واقعی پروژه</span>
+            <span class="overlay-chip dim" id="graphDate">snapshot —</span>
+          </div>
+          <div class="graph-overlay bottom-left">
+            <span class="graph-hint">برای انتخاب گره کلیک کنید · برای جابه‌جایی بکشید · اسکرول برای بزرگ‌نمایی</span>
+          </div>
+          <div class="graph-zoom">
+            <button id="zoomIn" title="بزرگ‌نمایی">＋</button>
+            <button id="zoomOut" title="کوچک‌نمایی">−</button>
+            <button id="resetZoom" title="بازنشانی">⌂</button>
+          </div>
+          <div class="graph-loading" id="graphLoading">در حال آماده‌سازی گراف…</div>
+        </div>
+        <div class="graph-legend">
+          <span><i class="legend-node cyan-fill"></i> مفهوم</span>
+          <span><i class="legend-node halo-fill"></i> گرهٔ منتخب</span>
+          <span><i class="legend-line"></i> هم‌وقوعی در یک رکورد</span>
+          <span class="legend-spacer"></span>
+          <span class="muted" id="graphMethod">روش رتبه‌بندی: —</span>
+        </div>
+        <div class="method-note"><b>تفسیر رابطه:</b> هم‌وقوعی دو مفهوم در یک رکورد، به‌تنهایی به معنای علیت، تأثیر تاریخی، استنتاج یا تأیید علمی نیست. <span id="edgeMeaning"></span></div>
+      </section>
+
+      <section class="view" id="view-history">
+        <div class="view-heading">
+          <div>
+            <div class="eyebrow">HISTORICAL KNOWLEDGE / 02</div>
+            <h1>اطلس تاریخی دانش</h1>
+            <p>نمای چندبعدی از بازه‌های تاریخی، دسته‌ها، منابع و گسترهٔ جغرافیایی ثبت‌شده</p>
+          </div>
+          <div class="heading-actions">
+            <label class="compact-select"><span>دسته</span><select id="historyCategory"><option value="all">همهٔ دسته‌ها</option><option value="religion_or_religious_movement">دین و جنبش‌های دینی</option><option value="culture">فرهنگ</option><option value="philosophy">فلسفه</option></select></label>
+            <button class="outline-button" id="exportHistory">⇩ خروجی CSV</button>
+          </div>
+        </div>
+        <details class="guide-panel"><summary><span>راهنمای این صفحه</span><b>چطور اطلس تاریخی را تفسیر کنم؟</b></summary><div class="guide-content"><p>۱) دستهٔ دین، فرهنگ یا فلسفه را فیلتر کن. ۲) روی جزئیات رکورد اول تمرکز کن و مبنای تاریخ را بخوان. ۳) نمودارهای دسته، نوع سند، برچسب، منطقه و تراکم زمانی را با هم مقایسه کن. ۴) برای تحلیل بیرونی از خروجی CSV استفاده کن.</p><p class="guide-warning">تاریخ ثبت یا بازهٔ گزارش‌شده الزاماً تاریخ پیدایش یا استمرار یک سنت نیست؛ دسته‌ها نیز ممکن است هم‌پوشانی داشته باشند.</p></div></details>
+        <div class="history-kpis" id="historyKpis"></div>
+        <div class="dashboard-grid">
+          <article class="dash-panel edition-panel">
+            <div class="panel-heading"><div><span class="panel-kicker">RECORD INSPECTOR</span><h3>جزئیات ثبت تاریخی</h3></div><span class="panel-menu">···</span></div>
+            <div id="historyDetail" class="history-detail"></div>
+          </article>
+          <article class="dash-panel radial-panel">
+            <div class="panel-heading"><div><span class="panel-kicker">CATEGORY RELATIONS</span><h3>ترکیب دسته‌ها</h3></div><span class="panel-menu">◎</span></div>
+            <div id="radialChart" class="radial-chart"></div>
+          </article>
+          <article class="dash-panel documents-panel">
+            <div class="panel-heading"><div><span class="panel-kicker">DOCUMENT FAMILIES</span><h3>خانوادهٔ اسناد</h3></div><span class="panel-menu">▤</span></div>
+            <div id="documentChart" class="bar-chart"></div>
+          </article>
+          <article class="dash-panel tags-panel">
+            <div class="panel-heading"><div><span class="panel-kicker">TAXONOMY</span><h3>توزیع برچسب‌های موضوعی</h3></div><span class="panel-menu">⌗</span></div>
+            <div id="tagChart" class="bar-chart"></div>
+          </article>
+          <article class="dash-panel geo-panel">
+            <div class="panel-heading"><div><span class="panel-kicker">REGIONAL COVERAGE</span><h3>پوشش جغرافیایی ثبت‌ها</h3></div><span class="panel-menu">⌖</span></div>
+            <div id="geoChart" class="bar-chart geo-bars"></div>
+            <div class="chart-footnote">بر پایهٔ برچسب منطقه در منبع؛ نمایش موقعیت دقیق جغرافیایی نیست.</div>
+          </article>
+          <article class="dash-panel time-panel">
+            <div class="panel-heading"><div><span class="panel-kicker">TIME DISTRIBUTION</span><h3>تراکم زمانی بازه‌ها و رویدادها</h3></div><div class="panel-legend"><span><i class="time-interval"></i> بازه</span><span><i class="time-event"></i> رویداد ثبت</span></div></div>
+            <div id="timeChart" class="time-chart"></div>
+          </article>
+        </div>
+        <div class="method-note"><b>احتیاط تاریخی:</b> تاریخ‌های این پنل، بازه‌ها یا رخدادهایی هستند که در دادهٔ منبع گزارش شده‌اند؛ لزوماً تاریخ پیدایش، نخستین گواه یا استمرار یک سنت را اثبات نمی‌کنند. سال صفر نیز در قرارداد تاریخ‌گذاری استفاده نمی‌شود.</div>
+      </section>
+
+      <section class="view" id="view-sources">
+        <div class="view-heading">
+          <div><div class="eyebrow">DATA PROVENANCE / 03</div><h1>پوشش منابع و کیفیت داده</h1><p>منشأ، نوع، زبان و محدودیت هر مجموعهٔ داده را جداگانه بررسی کنید.</p></div>
+          <div class="heading-actions"><button class="outline-button" id="exportSources">⇩ خروجی JSON</button></div>
+        </div>
+        <details class="guide-panel"><summary><span>راهنمای این صفحه</span><b>چطور کیفیت پوشش منابع را بررسی کنم؟</b></summary><div class="guide-content"><p>۱) جدول منابع را برای شناخت منشأ و تعداد رکوردها ببین. ۲) کدهای زبان و خانوادهٔ اسناد را جداگانه بررسی کن. ۳) بخش شکاف‌های شناخته‌شده را برای محدودیت‌های مجموعه بخوان. ۴) گزارش JSON را برای ممیزی یا تحلیل بیشتر ذخیره کن.</p><p class="guide-warning">تعداد رکورد بیشتر لزوماً به معنی کیفیت بالاتر یا پوشش جامع‌تر نیست؛ شمارش چند منبع ممکن است هم‌پوشانی داشته باشد.</p></div></details>
+        <div class="source-kpis" id="sourceKpis"></div>
+        <div class="source-layout">
+          <article class="dash-panel source-panel"><div class="panel-heading"><div><span class="panel-kicker">CONNECTED SOURCE REGISTRY</span><h3>منابع واردشده در مجموعه</h3></div><span class="status-tag">فهرست دادهٔ فعلی</span></div><div id="sourceTable"></div></article>
+          <article class="dash-panel gap-panel"><div class="panel-heading"><div><span class="panel-kicker">KNOWN COVERAGE GAPS</span><h3>شکاف‌های پوشش شناخته‌شده</h3></div><span class="status-tag warning">نیازمند توسعه</span></div><div id="gapList"></div></article>
+          <article class="dash-panel language-panel"><div class="panel-heading"><div><span class="panel-kicker">LANGUAGE METADATA</span><h3>کدهای زبان پرتکرار</h3></div></div><div id="languageChart" class="bar-chart"></div></article>
+          <article class="dash-panel family-panel"><div class="panel-heading"><div><span class="panel-kicker">RECORD FAMILIES</span><h3>توزیع نوع رکورد در مجموعهٔ یکپارچه</h3></div></div><div id="familyChart" class="bar-chart"></div></article>
+        </div>
+        <div class="method-note"><b>یادآوری پوشش:</b> تعداد رکوردهای واردشده معادل حجم کل دانش بشری، جامعیت یک دوره یا کیفیت علمی محتوا نیست. متادیتا نیز مجوز بازنشر متن کامل را ایجاد نمی‌کند.</div>
+      </section>
+
+      <section class="view" id="view-evidence">
+        <div class="view-heading">
+          <div><div class="eyebrow">EVIDENCE WORKBENCH / 04</div><h1>کارگاه ارزیابی شواهد</h1><p>صف فعلی، جمله‌های نامزد ادعا را برای بررسی انسانی فهرست می‌کند.</p></div>
+          <div class="heading-actions"><span class="status-tag warning">تحلیل اعتبار هنوز انجام نشده</span></div>
+        </div>
+        <details class="guide-panel"><summary><span>راهنمای این صفحه</span><b>چطور صف ادعاها را ارزیابی کنم؟</b></summary><div class="guide-content"><p>۱) ابتدا نامزدهای استخراج‌شده را جمله‌های نیازمند بازبینی بدان. ۲) هر جمله را به منبع اصلی و بخش دقیق متن پیوند بده. ۳) سپس نوع مطالعه، روش، محدودیت‌ها و خطر سوگیری را بررسی کن. ۴) در مرحلهٔ بعد شواهد حمایت‌کننده، مخالف و خنثی را جداگانه ثبت کن.</p><p class="guide-warning">این صفحه فعلاً وضعیت صف را نشان می‌دهد؛ ادعاها اعتبارسنجی نشده‌اند و قطبیت شواهد به‌صورت خودکار تعیین نشده است.</p></div></details>
+        <div class="evidence-kpis" id="evidenceKpis"></div>
+        <div class="evidence-layout">
+          <article class="dash-panel evidence-panel"><div class="panel-heading"><div><span class="panel-kicker">REVIEW QUEUE</span><h3>وضعیت صف بررسی</h3></div></div><div id="evidenceStatus"></div></article>
+          <article class="dash-panel evidence-rules"><div class="panel-heading"><div><span class="panel-kicker">VALIDATION RULES</span><h3>آنچه هنوز نباید نتیجه‌گیری شود</h3></div></div><div id="evidenceLimits"></div></article>
+        </div>
+        <div class="method-note"><b>اصل روش‌شناختی:</b> جملهٔ استخراج‌شده از چکیده، یک نامزد برای بررسی است؛ نه ادعای تأییدشده، نه واحد مستقل شواهد و نه نشانهٔ حمایت یا مخالفت پژوهش.</div>
+      </section>
+
+      <section class="view" id="view-models">
+        <div class="view-heading"><div><div class="eyebrow">AI MODEL CONNECTOR / 05</div><h1>اتصال مدل‌های هوش مصنوعی</h1><p>ارائه‌دهنده، نشانی API، مدل و کلید اختصاصی خودت را مدیریت و آزمایش کن.</p></div><div class="heading-actions"><span class="status-tag">پشتیبانی از APIهای سازگار و چند پروتکل</span></div></div>
+        <details class="guide-panel"><summary><span>راهنمای این صفحه</span><b>چطور یک مدل جدید اضافه کنم؟</b></summary><div class="guide-content"><p>۱) یک نام دلخواه برای اتصال وارد کن. ۲) پروتکل API را انتخاب کن: OpenAI-compatible برای سرویس‌هایی مانند OpenAI، OpenRouter، Groq، Mistral و بسیاری از سرورهای محلی؛ یا پروتکل Anthropic / Gemini. ۳) نشانی کامل endpoint، شناسهٔ مدل و کلید را وارد کن. ۴) «آزمایش اتصال» را بزن و پس از موفقیت «ذخیرهٔ مدل» را انتخاب کن. ۵) مدل ذخیره‌شده را در محیط آزمایش انتخاب و پیام پژوهشی بفرست.</p><p class="guide-warning">کلید API را فقط از داشبورد رسمی همان ارائه‌دهنده بگیر. استفاده از API ممکن است هزینه داشته باشد. در مرورگرهای وب endpoint باید درخواست CORS را بپذیرد. در Web و Windows کلید فقط در حافظهٔ همان نشست است؛ Android آن را با Android Keystore رمزنگاری می‌کند.</p></div></details>
+        <div class="models-layout">
+          <article class="dash-panel model-form-panel">
+            <div class="panel-heading"><div><span class="panel-kicker">PROVIDER REGISTRY</span><h3>افزودن یا ویرایش اتصال</h3></div><span class="status-tag">کلید محرمانه</span></div>
+            <label class="model-field">نام اتصال<input id="modelLabel" placeholder="مثلاً مدل پژوهشی من"></label>
+            <label class="model-field">پروتکل API<select id="modelProtocol"><option value="openai">OpenAI-compatible · Chat Completions</option><option value="anthropic">Anthropic Messages API</option><option value="gemini">Google Gemini REST API</option></select></label>
+            <div class="model-storage-note">نمونه‌های سازگار: OpenAI، OpenRouter، Groq، Together، Mistral، DeepSeek و endpointهای OpenAI-compatible مانند Ollama / LM Studio. نشانی را با مسیر کامل API وارد کن.</div>
+            <label class="model-field">نشانی کامل API<input id="modelEndpoint" dir="ltr" value="https://api.openai.com/v1/chat/completions" placeholder="https://provider.example/v1/chat/completions"></label>
+            <label class="model-field">شناسهٔ مدل<input id="modelId" dir="ltr" placeholder="gpt-4o-mini"></label>
+            <label class="model-field">کلید API<input id="modelApiKey" dir="ltr" type="password" autocomplete="off" placeholder="کلید را اینجا وارد کن"></label>
+            <div class="model-actions"><button class="outline-button" id="testModel">آزمایش اتصال</button><button class="primary-button" id="saveModel">ذخیرهٔ مدل</button></div>
+            <button class="text-button model-clear" id="clearModelForm">پاک‌کردن فرم</button>
+            <div class="cloud-result" id="modelTestResult">اتصال هنوز آزمایش نشده است.</div>
+          </article>
+          <article class="dash-panel model-list-panel">
+            <div class="panel-heading"><div><span class="panel-kicker">SAVED PROVIDERS</span><h3>اتصال‌های ذخیره‌شده</h3></div><span class="subtle-count" id="savedModelCount">۰ مدل</span></div>
+            <div id="modelList" class="model-list"><div class="inspector-note">هنوز مدلی اضافه نشده است.</div></div>
+            <div class="model-storage-note" id="modelStorageNote">کلیدها در حافظهٔ نشست نگهداری می‌شوند.</div>
+          </article>
+          <article class="dash-panel model-playground">
+            <div class="panel-heading"><div><span class="panel-kicker">MODEL PLAYGROUND</span><h3>آزمایش دستیار پژوهشگر</h3></div></div>
+            <label class="model-field">مدل فعال<select id="activeModel"><option value="">ابتدا یک مدل ذخیره کن</option></select></label>
+            <label class="model-field">پیام یا پرسش پژوهشی<textarea id="modelPrompt" rows="5" placeholder="پرسش، فرضیه یا دستور تحلیل را بنویس…"></textarea></label>
+            <div class="model-actions"><button class="primary-button" id="sendModelPrompt">ارسال به مدل منتخب</button></div>
+            <div id="modelResponse" class="model-response">پاسخ مدل پس از ارسال در این قسمت نمایش داده می‌شود.</div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <aside class="right-inspector" id="rightInspector">
+      <div class="inspector-head"><div><span class="eyebrow">INSPECTOR</span><h2>کاوشگر مفهوم</h2></div><button class="mini-icon" id="closeInspector">×</button></div>
+      <div class="selected-concept" id="selectedConcept">
+        <div class="selected-icon">◈</div><div><span>مفهوم منتخب</span><strong>در حال بارگذاری…</strong></div>
+      </div>
+      <div class="inspector-metrics" id="inspectorMetrics"></div>
+      <div class="inspector-section"><div class="section-row"><h3>ارتباط‌های نزدیک</h3><span class="subtle-count" id="neighborCount">—</span></div><div id="neighbors" class="neighbor-list"></div></div>
+      <div class="inspector-section"><div class="section-row"><h3>پوشش منبعی</h3></div><div id="sourceCoverage"></div></div>
+      <div class="inspector-section"><div class="section-row"><h3>تفسیر داده</h3></div><div class="inspector-note" id="inspectorNote">هر رابطه باید در متن منبع و زمینهٔ رشته‌ای خود بررسی شود.</div></div>
+      <div class="inspector-bottom"><button class="outline-button full-width" id="openHistoryView">مشاهدهٔ اطلس تاریخی ←</button></div>
+    </aside>
+  </div>
+  <footer class="statusbar">
+    <div><span class="status-dot"></span><span id="footerState">آماده</span><span class="footer-divider">·</span><span>GKE Workspace 1.4.0</span></div>
+    <div><span id="footerCounts">—</span><span class="footer-divider">·</span><span>DATA PROVENANCE ENABLED</span></div>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="cloudModal" hidden>
+  <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head"><div><span class="eyebrow">CLOUD GATEWAY</span><h2 id="modalTitle">اتصال به سرویس GKE</h2></div><button class="mini-icon" id="closeCloudModal">×</button></div>
+    <p class="modal-copy">برای عملیات ابری، نشانی سرویس و کلید دسترسی را وارد کنید. در Android کلید با Android Keystore رمزنگاری می‌شود؛ در Web و Windows فقط تا پایان نشست مرورگر در حافظه می‌ماند.</p>
+    <label class="modal-label">نشانی سرویس HTTPS<input id="apiBase" value="https://gke-mobile.gke-global-knowledge.workers.dev"></label>
+    <label class="modal-label">کلید دسترسی API<input id="apiToken" type="password" placeholder="GKE_API_TOKEN"></label>
+    <div class="modal-actions"><button class="outline-button" id="testCloud">آزمایش اتصال</button><button class="primary-button" id="saveCloud">ذخیرهٔ اتصال</button></div>
+    <div class="cloud-result" id="cloudResult">وضعیت اتصال بررسی نشده است.</div>
+    <div class="modal-footnote">از HTTPS استفاده کنید. کلید API را در گفت‌وگو، تصویر یا فایل عمومی قرار ندهید.</div>
+  </section>
+</div>
+
+<div class="toast-region" id="toastRegion" aria-live="polite"></div>
+<script src="./data/gke-dashboard.js?v=3"></script>
+<script src="./app.js?v=7"></script>
+</body>
+</html>

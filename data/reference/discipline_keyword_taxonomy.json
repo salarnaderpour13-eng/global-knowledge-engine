@@ -1,0 +1,464 @@
+{
+  "version": "1.1.0",
+  "purpose": "Seed vocabulary for cross-disciplinary discovery and corpus classification; not an exhaustive or authoritative ontology.",
+  "matching_policy": "Exact normalized phrase matching against source-provided topics, keywords, title and abstract. A match is a discovery signal, not proof of disciplinary identity.",
+  "disciplines": {
+    "mathematics": {
+      "fa": "ریاضیات",
+      "keywords": [
+        "mathematics",
+        "algebra",
+        "geometry",
+        "calculus",
+        "number theory",
+        "statistics",
+        "probability",
+        "topology",
+        "mathematical logic",
+        "combinatorics",
+        "ریاضیات",
+        "جبر",
+        "هندسه",
+        "حسابان",
+        "نظریه اعداد",
+        "آمار",
+        "احتمال"
+      ]
+    },
+    "physics": {
+      "fa": "فیزیک",
+      "keywords": [
+        "physics",
+        "mechanics",
+        "classical mechanics",
+        "quantum mechanics",
+        "relativity",
+        "thermodynamics",
+        "electromagnetism",
+        "optics",
+        "particle physics",
+        "astrophysics",
+        "فیزیک",
+        "مکانیک",
+        "مکانیک کوانتومی",
+        "نسبیت",
+        "ترمودینامیک",
+        "الکترومغناطیس",
+        "اخترفیزیک"
+      ]
+    },
+    "chemistry": {
+      "fa": "شیمی",
+      "keywords": [
+        "chemistry",
+        "organic chemistry",
+        "inorganic chemistry",
+        "analytical chemistry",
+        "physical chemistry",
+        "biochemistry",
+        "polymer chemistry",
+        "electrochemistry",
+        "شیمی",
+        "شیمی آلی",
+        "شیمی معدنی",
+        "شیمی تجزیه",
+        "بیوشیمی"
+      ]
+    },
+    "biology": {
+      "fa": "زیست‌شناسی",
+      "keywords": [
+        "biology",
+        "evolution",
+        "ecology",
+        "genetics",
+        "molecular biology",
+        "cell biology",
+        "microbiology",
+        "botany",
+        "zoology",
+        "developmental biology",
+        "زیست شناسی",
+        "تکامل",
+        "بوم شناسی",
+        "ژنتیک",
+        "زیست مولکولی",
+        "میکروب شناسی"
+      ]
+    },
+    "medicine_health": {
+      "fa": "پزشکی و علوم سلامت",
+      "keywords": [
+        "medicine",
+        "clinical medicine",
+        "public health",
+        "epidemiology",
+        "neuroscience",
+        "pharmacology",
+        "nursing",
+        "dentistry",
+        "psychiatry",
+        "immunology",
+        "پزشکی",
+        "سلامت عمومی",
+        "همه گیرشناسی",
+        "علوم اعصاب",
+        "داروشناسی",
+        "روان پزشکی",
+        "ایمنی شناسی"
+      ]
+    },
+    "computer_data": {
+      "fa": "علوم رایانه و داده",
+      "keywords": [
+        "computer science",
+        "artificial intelligence",
+        "machine learning",
+        "deep learning",
+        "data science",
+        "algorithms",
+        "cybersecurity",
+        "software engineering",
+        "human computer interaction",
+        "robotics",
+        "علوم رایانه",
+        "هوش مصنوعی",
+        "یادگیری ماشین",
+        "علم داده",
+        "الگوریتم",
+        "امنیت سایبری",
+        "رباتیک"
+      ]
+    },
+    "engineering": {
+      "fa": "مهندسی",
+      "keywords": [
+        "engineering",
+        "civil engineering",
+        "mechanical engineering",
+        "electrical engineering",
+        "chemical engineering",
+        "materials science",
+        "aerospace engineering",
+        "biomedical engineering",
+        "systems engineering",
+        "مهندسی",
+        "مهندسی عمران",
+        "مهندسی مکانیک",
+        "مهندسی برق",
+        "مهندسی شیمی",
+        "مهندسی پزشکی",
+        "علم مواد"
+      ]
+    },
+    "earth_geosciences": {
+      "fa": "علوم زمین",
+      "keywords": [
+        "earth science",
+        "geology",
+        "geophysics",
+        "geochemistry",
+        "meteorology",
+        "climatology",
+        "oceanography",
+        "seismology",
+        "paleontology",
+        "علوم زمین",
+        "زمین شناسی",
+        "ژئوفیزیک",
+        "هواشناسی",
+        "اقلیم شناسی",
+        "اقیانوس شناسی",
+        "دیرینه شناسی"
+      ]
+    },
+    "environment_agriculture": {
+      "fa": "محیط زیست و کشاورزی",
+      "keywords": [
+        "environmental science",
+        "sustainability",
+        "agriculture",
+        "agronomy",
+        "forestry",
+        "soil science",
+        "conservation",
+        "biodiversity",
+        "environmental policy",
+        "علوم محیط زیست",
+        "پایداری",
+        "کشاورزی",
+        "زراعت",
+        "جنگلداری",
+        "علوم خاک",
+        "تنوع زیستی"
+      ]
+    },
+    "astronomy_space": {
+      "fa": "نجوم و علوم فضایی",
+      "keywords": [
+        "astronomy",
+        "cosmology",
+        "planetary science",
+        "solar physics",
+        "space science",
+        "celestial mechanics",
+        "نجوم",
+        "کیهان شناسی",
+        "علوم سیاره ای",
+        "فیزیک خورشیدی",
+        "علوم فضایی"
+      ]
+    },
+    "psychology_cognitive": {
+      "fa": "روان‌شناسی و علوم شناختی",
+      "keywords": [
+        "psychology",
+        "cognitive science",
+        "cognitive psychology",
+        "behavioral science",
+        "developmental psychology",
+        "social psychology",
+        "psychometrics",
+        "learning sciences",
+        "روان شناسی",
+        "علوم شناختی",
+        "روان شناسی شناختی",
+        "علوم رفتاری",
+        "روان سنجی",
+        "علوم یادگیری"
+      ]
+    },
+    "social_sciences": {
+      "fa": "علوم اجتماعی",
+      "keywords": [
+        "sociology",
+        "anthropology",
+        "political science",
+        "economics",
+        "human geography",
+        "demography",
+        "communication studies",
+        "social work",
+        "criminology",
+        "علوم اجتماعی",
+        "جامعه شناسی",
+        "انسان شناسی",
+        "علوم سیاسی",
+        "اقتصاد",
+        "جغرافیای انسانی",
+        "جمعیت شناسی"
+      ]
+    },
+    "humanities_history": {
+      "fa": "علوم انسانی و تاریخ",
+      "keywords": [
+        "history",
+        "historiography",
+        "archaeology",
+        "philosophy",
+        "linguistics",
+        "literature",
+        "philology",
+        "classics",
+        "religious studies",
+        "history of science",
+        "تاریخ",
+        "تاریخ نگاری",
+        "باستان شناسی",
+        "فلسفه",
+        "زبان شناسی",
+        "ادبیات",
+        "متن شناسی",
+        "مطالعات ادیان",
+        "تاریخ علم"
+      ]
+    },
+    "law_governance": {
+      "fa": "حقوق و حکمرانی",
+      "keywords": [
+        "law",
+        "jurisprudence",
+        "constitutional law",
+        "international law",
+        "human rights",
+        "legal history",
+        "governance",
+        "public administration",
+        "حقوق",
+        "فقه",
+        "حقوق اساسی",
+        "حقوق بین الملل",
+        "حقوق بشر",
+        "تاریخ حقوق",
+        "حکمرانی",
+        "مدیریت دولتی"
+      ]
+    },
+    "education": {
+      "fa": "علوم تربیتی",
+      "keywords": [
+        "education",
+        "pedagogy",
+        "curriculum studies",
+        "educational psychology",
+        "higher education",
+        "instructional design",
+        "علوم تربیتی",
+        "آموزش",
+        "تعلیم و تربیت",
+        "برنامه درسی",
+        "روان شناسی تربیتی",
+        "آموزش عالی"
+      ]
+    },
+    "business_management": {
+      "fa": "مدیریت و کسب‌وکار",
+      "keywords": [
+        "business",
+        "management",
+        "accounting",
+        "finance",
+        "marketing",
+        "organization studies",
+        "operations research",
+        "entrepreneurship",
+        "مدیریت",
+        "حسابداری",
+        "مالی",
+        "بازاریابی",
+        "مطالعات سازمان",
+        "تحقیق در عملیات",
+        "کارآفرینی"
+      ]
+    },
+    "architecture_design": {
+      "fa": "معماری و طراحی",
+      "keywords": [
+        "architecture",
+        "urban planning",
+        "urban design",
+        "landscape architecture",
+        "industrial design",
+        "design research",
+        "معماری",
+        "برنامه ریزی شهری",
+        "طراحی شهری",
+        "معماری منظر",
+        "طراحی صنعتی"
+      ]
+    },
+    "arts_media": {
+      "fa": "هنر و رسانه",
+      "keywords": [
+        "art history",
+        "fine arts",
+        "musicology",
+        "theatre studies",
+        "film studies",
+        "media studies",
+        "visual culture",
+        "هنر",
+        "تاریخ هنر",
+        "موسیقی شناسی",
+        "مطالعات تئاتر",
+        "مطالعات سینما",
+        "مطالعات رسانه"
+      ]
+    },
+    "religion_theology": {
+      "fa": "مطالعات دین و الهیات",
+      "keywords": [
+        "religion",
+        "religious studies",
+        "theology",
+        "comparative religion",
+        "mythology",
+        "ritual studies",
+        "scriptural studies",
+        "مطالعات دین",
+        "الهیات",
+        "ادیان تطبیقی",
+        "اسطوره شناسی",
+        "مطالعات آیین",
+        "مطالعات متون مقدس"
+      ]
+    },
+    "library_information": {
+      "fa": "کتابداری و علم اطلاعات",
+      "keywords": [
+        "library science",
+        "information science",
+        "archival science",
+        "bibliometrics",
+        "digital humanities",
+        "knowledge organization",
+        "کتابداری",
+        "علم اطلاعات",
+        "آرشیو",
+        "کتاب سنجی",
+        "علوم انسانی دیجیتال",
+        "سازماندهی دانش"
+      ]
+    },
+    "interdisciplinary": {
+      "fa": "میان‌رشته‌ای و مطالعات سامانه‌ای",
+      "keywords": [
+        "interdisciplinary research",
+        "systems science",
+        "complex systems",
+        "network science",
+        "science and technology studies",
+        "sustainability science",
+        "میان رشته ای",
+        "علم سامانه ها",
+        "سیستم های پیچیده",
+        "علم شبکه",
+        "مطالعات علم و فناوری",
+        "علم پایداری"
+      ]
+    }
+  },
+  "acceptance_and_use_indicators": {
+    "scholarly_citation": "استناد علمی و ارجاع در آثار بعدی",
+    "teaching_curriculum": "تدریس، ورود به برنامه درسی و کتاب‌های آموزشی",
+    "institutional_adoption": "پذیرش توسط دانشگاه، انجمن تخصصی یا نهاد علمی",
+    "professional_practice": "استفاده در رویه حرفه‌ای و دستورالعمل‌ها",
+    "clinical_use": "کاربرد بالینی و راهنماهای درمانی؛ فقط برای حوزه‌های مرتبط",
+    "technology_implementation": "پیاده‌سازی در فناوری، محصول یا زیرساخت",
+    "policy_law": "ورود به سیاست عمومی، قانون یا استاندارد رسمی",
+    "replication_extension": "تکرار مستقل، بازتولید یا توسعه پژوهش",
+    "community_practice": "کاربرد در زندگی اجتماعی، آیین یا دانش بومی با رعایت پروتکل جامعه",
+    "commercial_adoption": "کاربرد صنعتی یا تجاری مستند",
+    "public_controversy_opposition": "مخالفت عمومی، مناظره و مناقشهٔ فرهنگی مستند",
+    "censorship_suppression": "سانسور، ممنوعیت یا سرکوب نهادی مستند",
+    "media_representation": "بازنمایی و گردش در رسانه‌ها و فرهنگ عامه",
+    "everyday_cultural_practice": "اثر بر زبان روزمره، رفتار، نمادها و عادت‌های اجتماعی"
+  },
+  "impact_assessment": {
+    "directions": [
+      "acceptance",
+      "rejection",
+      "contestation",
+      "suppression",
+      "reinterpretation",
+      "mixed"
+    ],
+    "independent_dimensions": [
+      "disciplinary_impact",
+      "popular_culture_impact"
+    ],
+    "scale": {
+      "min": 0,
+      "max": 5,
+      "anchors": {
+        "0": "no documented impact",
+        "1": "limited",
+        "2": "local or niche",
+        "3": "regional or substantial disciplinary",
+        "4": "wide institutional or public reach",
+        "5": "transformative or enduring cross-regional reach"
+      }
+    },
+    "principle": "Impact magnitude is independent of reception direction. Documented rejection, criticism, suppression, and controversy may be highly influential. No evidence means unknown, not zero."
+  }
+}

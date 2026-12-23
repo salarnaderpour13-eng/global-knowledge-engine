@@ -1,0 +1,81 @@
+__pycache__/
+*.py[cod]
+.venv/
+data/raw/*.jsonl
+!tests/fixtures/*.jsonl
+data/processed/*.csv
+reports/*.json
+# Runtime multi-source corpus and connector checkpoints
+data/raw/crossref_partitions/
+data/state/crossref/
+data/processed/unified_corpus.jsonl
+reports/unified_corpus_summary.json
+reports/crossref_ingest_summary.json
+reports/knowledge_analysis_summary.json
+__pycache__/
+*.py[cod]
+
+# Historical catalogue runtime data and checkpoints
+data/raw/catalogues/
+data/state/catalogues/
+
+# Broad-source connector checkpoints
+data/state/broad_sources/
+# Religious-history dataset and generated normalized tables (kept in Box workspace)
+data/raw/religious_history/
+data/processed/religious_entities.jsonl
+data/processed/religious_events.jsonl
+data/processed/religious_relations.jsonl
+data/processed/religious_sources.jsonl
+data/processed/religious_evidence.jsonl
+data/processed/religious_reception.jsonl
+data/processed/religious_temporal_scopes.jsonl
+reports/drh_sccsr_ingest.json
+reports/religious_history_coverage.json
+# Local inference runtime, model weights and runtime logs are outside the repo;
+# keep any accidental local copies out of version control.
+.ollama/
+ollama-models/
+
+# Android/Gradle build caches and generated outputs
+.gradle/
+**/.gradle/
+**/build/
+
+# Kotlin incremental compiler cache
+android/.kotlin/
+
+# Runtime service logs
+logs/
+
+# Local secrets and runtime configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+local.properties
+windows_native.dat
+mobile_api.env
+secrets.json
+credentials.json
+
+# Generated binaries, local caches and research harvests
+dist/
+*.exe
+*.apk
+*.aab
+*.o
+*.obj
+*.res
+*.db
+*.sqlite
+data/raw/
+data/processed/
+data/state/
+reports/*.json
+reports/*.csv

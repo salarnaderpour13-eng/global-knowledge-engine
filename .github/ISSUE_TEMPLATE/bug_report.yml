@@ -1,0 +1,55 @@
+name: Bug report
+description: Report a reproducible problem in GKE.
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include API keys, passwords, private datasets, personal data, or access tokens."
+  - type: input
+    id: version
+    attributes:
+      label: GKE version
+      placeholder: "1.7.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows 10
+        - Windows 11
+        - Windows 7
+        - Linux (Python/CLI)
+        - Android
+        - Web workspace
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal example with synthetic or public data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour and logs
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Data safety
+      options:
+        - label: I removed credentials, private information, and non-public data.
+          required: true
