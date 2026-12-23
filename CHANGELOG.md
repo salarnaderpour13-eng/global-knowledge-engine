@@ -6,6 +6,7 @@
 - Six preset graph layouts: force-directed, radial, circular, grid, hierarchical and concentric.
 - Manual node positioning with device-local workspace persistence, explicit save and layout reset.
 - A selected-node explanation panel based on available metadata, corpus frequency, source coverage and strongest co-occurrences; it clearly states when no sourced definition is available.
+- A paired analysis view showing selected-node evidence beside a whole-network overview that updates with graph filters; separates corpus prevalence from structural centrality and reports strongest co-occurrences and visible network density.
 - Matching Web and Android graph workspace controls and styling.
 
 ### Research integrity

@@ -336,6 +336,13 @@ function init() {
 Object.assign(faToEn,{
 "چیدمان پیش‌فرض":"Layout preset","انتخاب چیدمان گراف":"Select graph layout","نیرویی / خودکار":"Force-directed","شعاعی":"Radial","دایره‌ای":"Circular","شبکه‌ای":"Grid","سلسله‌مراتبی":"Hierarchical","حلقه‌ای":"Concentric","چیدمان دستی":"Manual layout","ذخیرهٔ فضای کار":"Save workspace","بازنشانی چیدمان":"Reset layout","مرکزی":"Hub","میان‌پیوند":"Connector","پیرامونی":"Peripheral","بی‌پیوند":"Isolated","منتخب":"Selected","شرح مبتنی بر شواهد پیکره پس از انتخاب گره نمایش داده می‌شود.":"Evidence-based node notes appear here after you select a node.","گره‌ها را بکشید و جابه‌جا کنید؛ تغییرات روی همین دستگاه ذخیره می‌شود.":"Drag nodes to edit the workspace; changes are stored on this device."
 });
+Object.assign(faToEn,{
+"تحلیل گره و تصویر کلی موضوع":"Node analysis and overall topic view",
+"با انتخاب هر گره، تحلیل آن در کنار نمای کلی شبکه به‌روزرسانی می‌شود.":"Selecting a node updates its analysis alongside the overall network view.",
+"بر پایهٔ دادهٔ فعلی":"Based on current data",
+"تحلیل گرهٔ انتخاب‌شده":"Selected node analysis",
+"کلیت موضوع / شبکه":"Overall topic / network"
+});
 window.GKE_I18N={setLanguage,getLanguage:()=>currentLanguage,init,translateTree};
 if (document.readyState==="loading") document.addEventListener("DOMContentLoaded",init,{once:true});
 else init();
