@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: gke-source-tree-expansion
@@ -23,7 +24,18 @@ jobs:
         with:
           persist-credentials: true
 
+      - name: Check source archive is available
+        id: archive
+        run: |
+          if [ -f GKE-Source-v1.7.0.zip ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "The source archive is already expanded; nothing to do."
+          fi
+
       - name: Validate source archive
+        if: steps.archive.outputs.present == 'true'
         run: |
           python - <<'PY'
           from pathlib import PurePosixPath
@@ -74,21 +86,77 @@ jobs:
           PY
 
       - name: Expand source files into repository folders
+        if: steps.archive.outputs.present == 'true'
         run: |
           python - <<'PY'
-          from pathlib import Path, PurePosixPath
+          from pathlib import Path
           from zipfile import ZipFile
-          archive = Path("GKE-Source-v1.7.0.zip")
           destination = Path("/tmp/gke-source-expanded")
           destination.mkdir(parents=True, exist_ok=True)
-          with ZipFile(archive) as z:
+          with ZipFile("GKE-Source-v1.7.0.zip") as z:
               z.extractall(destination)
           print(f"Extracted {sum(1 for p in destination.rglob('*') if p.is_file())} files.")
           PY
           cp -a /tmp/gke-source-expanded/. .
+
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("README.md")
+          s = p.read_text(encoding="utf-8")
+          s = s.replace(
+              "[GKE-Source-v1.7.0.zip](GKE-Source-v1.7.0.zip)",
+              "[GKE v1.7.0 source package](https://github.com/salarnaderpour13-eng/global-knowledge-engine/releases/tag/v1.7.0)"
+          )
+          p.write_text(s, encoding="utf-8")
+          PY
+
+          cat > .github/workflows/pages.yml <<'YAML'
+          name: Deploy GKE web app to GitHub Pages
+
+          on:
+            push:
+              branches: [main]
+              paths:
+                - 'web/**'
+                - '.github/workflows/pages.yml'
+            workflow_dispatch:
+
+          permissions:
+            contents: read
+            pages: write
+            id-token: write
+
+          concurrency:
+            group: github-pages
+            cancel-in-progress: true
+
+          jobs:
+            deploy:
+              environment:
+                name: github-pages
+                url: ${{ steps.deployment.outputs.page_url }}
+              runs-on: ubuntu-latest
+              steps:
+                - name: Checkout
+                  uses: actions/checkout@v4
+
+                - name: Configure Pages
+                  uses: actions/configure-pages@v5
+
+                - name: Upload web app
+                  uses: actions/upload-pages-artifact@v3
+                  with:
+                    path: web
+
+                - name: Deploy
+                  id: deployment
+                  uses: actions/deploy-pages@v4
+          YAML
+
           rm GKE-Source-v1.7.0.zip
 
       - name: Commit expanded source tree
+        if: steps.archive.outputs.present == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -101,6 +169,7 @@ jobs:
           fi
 
       - name: Start CI and Pages deployments for the expanded tree
+        if: steps.archive.outputs.present == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
