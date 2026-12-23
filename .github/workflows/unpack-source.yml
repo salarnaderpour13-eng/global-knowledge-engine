@@ -9,7 +9,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
   group: gke-source-tree-expansion
@@ -42,7 +41,6 @@ jobs:
           from zipfile import ZipFile
           from stat import S_ISLNK
 
-          archive = "GKE-Source-v1.7.0.zip"
           excluded_parts = {
               ".git", ".venv", "__pycache__", "node_modules", "raw",
               "processed", "state", "checkpoints", "logs", "build", "dist"
@@ -56,9 +54,9 @@ jobs:
               "secrets.json", "credentials.json"
           }
 
-          with ZipFile(archive) as z:
-              bad = []
+          with ZipFile("GKE-Source-v1.7.0.zip") as z:
               files = [i for i in z.infolist() if not i.is_dir()]
+              bad = []
               for info in files:
                   path = PurePosixPath(info.filename)
                   mode = info.external_attr >> 16
@@ -74,30 +72,39 @@ jobs:
                   if any(word in name for word in ("secret", "credential", "private_key", "access_token")):
                       bad.append(info.filename)
               if bad:
-                  raise SystemExit("Archive contains disallowed paths/files: " + ", ".join(sorted(set(bad))))
+                  raise SystemExit("Disallowed archive entries: " + ", ".join(sorted(set(bad))))
               required = {"README.md", "LICENSE", "pyproject.toml", "web/index.html", "src/gke/cli.py"}
               names = {i.filename for i in files}
               missing = required - names
               if missing:
                   raise SystemExit("Archive is incomplete; missing: " + ", ".join(sorted(missing)))
               if len(files) != 114:
-                  raise SystemExit(f"Expected the reviewed 114-file archive; got {len(files)} files.")
-              print(f"Validated {len(files)} files, {sum(i.file_size for i in files):,} uncompressed bytes.")
+                  raise SystemExit(f"Expected 114 reviewed files; got {len(files)}.")
+              print(f"Validated {len(files)} files and {sum(i.file_size for i in files):,} uncompressed bytes.")
           PY
 
-      - name: Expand source files into repository folders
+      - name: Expand project folders (preserve existing workflow files)
         if: steps.archive.outputs.present == 'true'
         run: |
           python - <<'PY'
           from pathlib import Path
+          from shutil import copytree, ignore_patterns
           from zipfile import ZipFile
-          destination = Path("/tmp/gke-source-expanded")
-          destination.mkdir(parents=True, exist_ok=True)
-          with ZipFile("GKE-Source-v1.7.0.zip") as z:
-              z.extractall(destination)
-          print(f"Extracted {sum(1 for p in destination.rglob('*') if p.is_file())} files.")
+
+          source = Path("/tmp/gke-source-expanded")
+          source.mkdir(parents=True, exist_ok=True)
+          with ZipFile("GKE-Source-v1.7.0.zip") as archive:
+              archive.extractall(source)
+
+          github_dir = (source / ".github").resolve()
+          def ignore(directory, names):
+              if Path(directory).resolve() == github_dir and "workflows" in names:
+                  return ["workflows"]
+              return []
+
+          copytree(source, Path("."), dirs_exist_ok=True, ignore=ignore)
+          print(f"Expanded {sum(1 for p in source.rglob('*') if p.is_file())} package entries; existing .github/workflows were preserved.")
           PY
-          cp -a /tmp/gke-source-expanded/. .
 
           python - <<'PY'
           from pathlib import Path
@@ -109,49 +116,6 @@ jobs:
           )
           p.write_text(s, encoding="utf-8")
           PY
-
-          cat > .github/workflows/pages.yml <<'YAML'
-          name: Deploy GKE web app to GitHub Pages
-
-          on:
-            push:
-              branches: [main]
-              paths:
-                - 'web/**'
-                - '.github/workflows/pages.yml'
-            workflow_dispatch:
-
-          permissions:
-            contents: read
-            pages: write
-            id-token: write
-
-          concurrency:
-            group: github-pages
-            cancel-in-progress: true
-
-          jobs:
-            deploy:
-              environment:
-                name: github-pages
-                url: ${{ steps.deployment.outputs.page_url }}
-              runs-on: ubuntu-latest
-              steps:
-                - name: Checkout
-                  uses: actions/checkout@v4
-
-                - name: Configure Pages
-                  uses: actions/configure-pages@v5
-
-                - name: Upload web app
-                  uses: actions/upload-pages-artifact@v3
-                  with:
-                    path: web
-
-                - name: Deploy
-                  id: deployment
-                  uses: actions/deploy-pages@v4
-          YAML
 
           rm GKE-Source-v1.7.0.zip
 
@@ -168,10 +132,8 @@ jobs:
             git push origin HEAD:main
           fi
 
-      - name: Start CI and Pages deployments for the expanded tree
+      - name: Summary
         if: steps.archive.outputs.present == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          gh workflow run ci.yml --ref main
-          gh workflow run pages.yml --ref main
+          echo "Source files have been expanded into the repository tree." >> "$GITHUB_STEP_SUMMARY"
+          echo "GitHub Actions workflow files are preserved and maintained through the GitHub App connection." >> "$GITHUB_STEP_SUMMARY"
