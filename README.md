@@ -202,7 +202,7 @@ Project counts and bundled-snapshot counts are kept separate and are not added t
 
 ## AI model connections
 
-For step-by-step instructions and the distinction between provider keys and the GKE gateway token, see [API setup](docs/API_SETUP.md).
+The hosted GKE gateway supports self-service personal access tokens, account usage checks, token rotation, and account revocation. New accounts have a 25-job monthly cloud quota; see [API setup](docs/API_SETUP.md) for the workflow and endpoint reference.
 
 The native **AI Models** page supports multiple named provider profiles and a prompt playground.
 

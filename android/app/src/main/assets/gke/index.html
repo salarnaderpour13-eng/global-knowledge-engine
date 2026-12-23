@@ -287,12 +287,22 @@
 <div class="modal-backdrop" id="cloudModal" hidden>
   <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-head"><div><span class="eyebrow">CLOUD GATEWAY</span><h2 id="modalTitle">اتصال به سرویس GKE</h2></div><button class="mini-icon" id="closeCloudModal">×</button></div>
-    <p class="modal-copy">برای عملیات ابری، نشانی سرویس و کلید دسترسی را وارد کنید. در Android کلید با Android Keystore رمزنگاری می‌شود؛ در Web و Windows فقط تا پایان نشست مرورگر در حافظه می‌ماند.</p>
+    <p class="modal-copy">برای استفاده از پردازش ابری می‌توانید مستقیماً در GKE حساب بسازید؛ نیازی به دریافت توکن مدیر یا ثبت‌نام در سرویس دیگری نیست. حساب بدون ایمیل و رمز عبور ساخته می‌شود و فقط یک کلید محرمانه دریافت می‌کنید. کلید را امن نگه دارید؛ فقط هنگام ساخت یا تعویض کلید نمایش داده می‌شود و قابل بازیابی نیست. سهمیهٔ پایه ۲۵ کار پردازش در ماه است.</p>
     <label class="modal-label">نشانی سرویس HTTPS<input id="apiBase" value="https://gke-mobile.gke-global-knowledge.workers.dev"></label>
-    <label class="modal-label">کلید دسترسی API<input id="apiToken" type="password" placeholder="GKE_API_TOKEN"></label>
+    <div class="modal-actions">
+      <button class="primary-button" id="registerGkeAccount">ایجاد حساب و دریافت کلید</button>
+      <button class="outline-button" id="checkGkeQuota">بررسی سهمیه</button>
+      <button class="outline-button" id="rotateGkeToken">تعویض کلید</button>
+      <button class="outline-button" id="revokeGkeAccount">لغو حساب</button>
+    </div>
+    <div class="token-panel" id="issuedGkeTokenPanel" hidden>
+      <label class="modal-label">کلید تازهٔ GKE؛ آن را همین حالا ذخیره کنید<input id="issuedGkeToken" type="text" dir="ltr" readonly autocomplete="off"></label>
+      <div class="modal-actions"><button class="outline-button" id="copyGkeToken">کپی کلید</button></div>
+    </div>
+    <label class="modal-label">کلید دسترسی شخصی<input id="apiToken" type="password" placeholder="gke_…"></label>
     <div class="modal-actions"><button class="outline-button" id="testCloud">آزمایش اتصال</button><button class="primary-button" id="saveCloud">ذخیرهٔ اتصال</button></div>
     <div class="cloud-result" id="cloudResult">وضعیت اتصال بررسی نشده است.</div>
-    <div class="modal-footnote">از HTTPS استفاده کنید. کلید API را در گفت‌وگو، تصویر یا فایل عمومی قرار ندهید.</div>
+    <div class="modal-footnote">کلیدهای کاربران به‌صورت هش‌شده نگهداری می‌شوند و هر حساب سهمیهٔ جداگانه دارد. کلید را در گفت‌وگو، تصویر یا مخزن عمومی قرار ندهید. در Android ذخیره‌سازی اتصال با Android Keystore انجام می‌شود؛ نسخهٔ وب کلید را فقط در نشست جاری نگه می‌دارد. لغو حساب برگشت‌پذیر نیست.</div>
   </section>
 </div>
 
