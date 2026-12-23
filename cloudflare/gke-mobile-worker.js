@@ -1,4 +1,3 @@
-const TOKEN_HASH = "53243fbfe5b4fa16d7a755b5c57489e500617ce3dabda3eb62c022c1cbd8c3ff"; // Legacy gateway credential; retain only during migration.
 const FREE_MONTHLY_JOB_LIMIT = 25;
 const REGISTRATIONS_PER_IP_PER_DAY = 5;
 const cors = {
@@ -21,9 +20,9 @@ function constantTimeEqual(left, right) {
   for (let i = 0; i < left.length; i++) difference |= left.charCodeAt(i) ^ right.charCodeAt(i);
   return difference === 0;
 }
-async function validLegacy(value) {
-  if (!value) return false;
-  return constantTimeEqual(await sha256Hex(value), TOKEN_HASH);
+async function validLegacy(value, env) {
+  if (!value || !env.LEGACY_TOKEN_HASH) return false;
+  return constantTimeEqual(await sha256Hex(value), env.LEGACY_TOKEN_HASH);
 }
 function createApiToken() {
   const bytes = new Uint8Array(32);
@@ -98,10 +97,10 @@ export default {
 
     const authorization = request.headers.get("authorization") || "";
     const bearer = authorization.match(/^Bearer\s+(.+)$/i);
-    const legacyAuthenticated = Boolean(bearer && await validLegacy(bearer[1]));
+    const legacyAuthenticated = Boolean(bearer && await validLegacy(bearer[1], env));
     const account = await accountForRequest(env.DB, request);
     const authenticated = legacyAuthenticated || Boolean(account);
-    const agent = await validLegacy(request.headers.get("x-gke-agent"));
+    const agent = await validLegacy(request.headers.get("x-gke-agent"), env);
 
     if (path === "/api/account" && request.method === "GET") {
       if (!account) return json({ error: "account_token_required" }, 401);
