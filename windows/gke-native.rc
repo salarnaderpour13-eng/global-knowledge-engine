@@ -1,8 +1,8 @@
 1 24 "gke.manifest"
 
 VS_VERSION_INFO VERSIONINFO
- FILEVERSION 1,5,0,0
- PRODUCTVERSION 1,5,0,0
+ FILEVERSION 1,8,0,0
+ PRODUCTVERSION 1,8,0,0
  FILEFLAGSMASK 0x3fL
  FILEFLAGS 0x0L
  FILEOS 0x40004L
@@ -15,11 +15,11 @@ BEGIN
     BEGIN
       VALUE "CompanyName", "unboxDevelopersClub\0"
       VALUE "FileDescription", "Global Knowledge Engine Native Windows Application\0"
-      VALUE "FileVersion", "1.7.0.0\0"
+      VALUE "FileVersion", "1.8.0.0\0"
       VALUE "InternalName", "GKE-Native\0"
-      VALUE "OriginalFilename", "GKE-Windows-v1.7.0.exe\0"
+      VALUE "OriginalFilename", "GKE-Windows-v1.8.0.exe\0"
       VALUE "ProductName", "unboxDevelopersClub | GKE\0"
-      VALUE "ProductVersion", "1.7.0.0\0"
+      VALUE "ProductVersion", "1.8.0.0\0"
     END
   END
   BLOCK "VarFileInfo"

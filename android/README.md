@@ -1,4 +1,4 @@
-# unboxDevelopersClub · GKE Android 1.4.0
+# unboxDevelopersClub · GKE Android 1.8.0
 
 Android package for the shared Global Knowledge Engine workspace.
 

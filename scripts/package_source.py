@@ -8,10 +8,15 @@ harvests, private checkpoints, runtime configuration, credentials and binaries.
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+VERSION_MATCH = re.search(r'(?m)^version = "([^"]+)"$', (ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+if not VERSION_MATCH:
+    raise RuntimeError("Could not read project version from pyproject.toml")
+VERSION = VERSION_MATCH.group(1)
 INCLUDE = (
     "README.md",
     "LICENSE",
@@ -82,7 +87,7 @@ def collect_files() -> list[Path]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output", default="dist/GKE-Source-v1.7.0.zip")
+    parser.add_argument("--output", default=f"dist/GKE-Source-v{VERSION}.zip")
     args = parser.parse_args()
     output = Path(args.output)
     if not output.is_absolute():

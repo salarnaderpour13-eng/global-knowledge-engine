@@ -36,6 +36,6 @@ New data integrations should record provider, retrieval date, source identifier,
 
 ## Release process
 
-Releases are created from version tags matching the package version (for example, v1.7.0). The GitHub Release workflow tests the project, builds the native Windows EXE, packages a sanitized source archive, and generates SHA-256 checksums.
+Releases are created from version tags matching the package version (for example, v1.8.0). The GitHub Release workflow tests the project, builds the native Windows EXE, packages a sanitized source archive, and generates SHA-256 checksums.
 
 The repository currently has no open-source license grant. Do not assume that public visibility permits redistribution, relicensing, or reuse of the code or datasets. A license must be approved by the rights holder before the repository is described as open source.

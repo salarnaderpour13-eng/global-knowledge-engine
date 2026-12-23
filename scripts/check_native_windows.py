@@ -7,7 +7,11 @@ import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-exe = root / "dist" / "GKE-Windows-v1.7.0.exe"
+version_match = re.search(r'(?m)^version = "([^"]+)"$', (root / "pyproject.toml").read_text(encoding="utf-8"))
+if not version_match:
+    raise SystemExit("Could not read project version from pyproject.toml")
+version = version_match.group(1)
+exe = root / "dist" / f"GKE-Windows-v{version}.exe"
 if not exe.is_file():
     raise SystemExit(f"Missing output: {exe}")
 
@@ -32,6 +36,23 @@ found = [x for x in forbidden if x in pe]
 print(f"{'FAIL' if found else 'PASS'}  no browser-launch/WebView imports")
 if found:
     print("Found: " + ", ".join(found))
+
+resource_source = (root / "windows" / "gke-native.rc").read_text(encoding="utf-8")
+manifest_source = (root / "windows" / "gke.manifest").read_text(encoding="utf-8")
+version_parts = version.split(".")
+version_quad = ".".join([*version_parts, "0"])
+version_commas = ",".join([*version_parts, "0"])
+resource_version_checks = {
+    "resource numeric version matches package": all(x in resource_source for x in (
+        f"FILEVERSION {version_commas}", f"PRODUCTVERSION {version_commas}")),
+    "resource string version and filename match package": all(x in resource_source for x in (
+        f'VALUE "FileVersion", "{version_quad}\\0"',
+        f'VALUE "ProductVersion", "{version_quad}\\0"',
+        f'VALUE "OriginalFilename", "GKE-Windows-v{version}.exe\\0"')),
+    "manifest version matches package": f'version="{version_quad}"' in manifest_source,
+}
+for name, ok in resource_version_checks.items():
+    print(f"{'PASS' if ok else 'FAIL'}  {name}")
 
 native_source = (root / "windows" / "GKE-Native.cpp").read_text(encoding="utf-8")
 native_code = "\n".join(line for line in native_source.splitlines() if not line.lstrip().startswith("//"))
@@ -62,5 +83,5 @@ size = exe.stat().st_size
 print(f"INFO  file size: {size:,} bytes")
 print(f"INFO  sha256: {__import__('hashlib').sha256(exe.read_bytes()).hexdigest()}")
 
-if not all(checks.values()) or found or not all(source_checks.values()):
+if not all(checks.values()) or found or not all(resource_version_checks.values()) or not all(source_checks.values()):
     raise SystemExit(1)

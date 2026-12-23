@@ -6,7 +6,7 @@
 [![Web app](https://img.shields.io/badge/demo-live%20web%20app-brightgreen)](https://salarnaderpour13-eng.github.io/global-knowledge-engine/)
 [![GitHub stars](https://img.shields.io/github/stars/salarnaderpour13-eng/global-knowledge-engine?style=social)](https://github.com/salarnaderpour13-eng/global-knowledge-engine/stargazers)
 
-**Explore the live app:** [Open GKE in your browser](https://salarnaderpour13-eng.github.io/global-knowledge-engine/) · **[Browse the source](https://github.com/salarnaderpour13-eng/global-knowledge-engine/tree/main)** · **[Get the v1.7.0 release](https://github.com/salarnaderpour13-eng/global-knowledge-engine/releases/tag/v1.7.0)** · **[Contribute or share feedback](https://github.com/salarnaderpour13-eng/global-knowledge-engine/issues/new/choose)
+**Explore the live app:** [Open GKE in your browser](https://salarnaderpour13-eng.github.io/global-knowledge-engine/) · **[Browse the source](https://github.com/salarnaderpour13-eng/global-knowledge-engine/tree/main)** · **[Get the v1.8.0 release](https://github.com/salarnaderpour13-eng/global-knowledge-engine/releases/tag/v1.8.0)** · **[Contribute or share feedback](https://github.com/salarnaderpour13-eng/global-knowledge-engine/issues/new/choose)
 
 **Global Knowledge Engine (GKE)** is a research workspace for collecting, organizing, exploring, and comparing scholarly and historical information across disciplines, languages, periods, and source collections.
 
@@ -81,11 +81,11 @@ For Python development, start with `pyproject.toml`, `requirements.txt`, and [CO
 
 The current Windows client is a **standalone native Win32 application**. It does not redirect users to a browser and does not depend on a WebView or a local web server.
 
-- **Version:** 1.7.0
+- **Version:** 1.8.0
 - **Architecture:** x86 (32-bit PE; intended for 32-bit and 64-bit Windows)
 - **Compatibility baseline:** Windows 7 SP1 and later
 
-This v1.7.0 release currently provides the sanitized source package; a prebuilt Windows executable is not attached. To build the native client, follow [windows/README.md](windows/README.md).
+The v1.8.0 GitHub Release includes the prebuilt Windows executable, a sanitized source archive, and SHA-256 checksums. Download the EXE from the [Releases page](https://github.com/salarnaderpour13-eng/global-knowledge-engine/releases/tag/v1.8.0).
 
 | Application area | Purpose |
 | --- | --- |
@@ -115,7 +115,7 @@ Windows 7 network connectivity may require current servicing updates and TLS 1.2
 
 ### Windows
 
-The v1.7.0 Release currently provides the source archive, not a prebuilt Windows executable. Follow [windows/README.md](windows/README.md) to build the native client from source.
+Download `GKE-Windows-v1.8.0.exe` from the [v1.8.0 Release](https://github.com/salarnaderpour13-eng/global-knowledge-engine/releases/tag/v1.8.0). For build instructions and compatibility details, see [windows/README.md](windows/README.md).
 
 ### Python research pipeline
 
@@ -398,7 +398,7 @@ Never publish a seed phrase, private key, recovery phrase, or wallet login crede
 
 ## License
 
-The GKE source code in this repository is released under the **MIT License**. See [LICENSE](LICENSE) for the complete terms. The downloadable source package is [GKE v1.7.0 source package](https://github.com/salarnaderpour13-eng/global-knowledge-engine/releases/tag/v1.7.0).
+The GKE source code in this repository is released under the **MIT License**. See [LICENSE](LICENSE) for the complete terms. The downloadable source package is [GKE v1.8.0 source package](https://github.com/salarnaderpour13-eng/global-knowledge-engine/releases/tag/v1.8.0).
 
 The MIT License applies to the project software. Bundled datasets, snapshots, and third-party materials may be subject to separate provider or source terms; the software license does not grant additional rights to redistribute those materials.
 
