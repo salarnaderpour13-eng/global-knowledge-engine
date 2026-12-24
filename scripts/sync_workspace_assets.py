@@ -7,7 +7,9 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 ANDROID = ROOT / "android" / "app" / "src" / "main" / "assets" / "gke"
-FILES = ["index.html", "styles.css", "app.js", "i18n.js", "toolbar.js", "favicon.svg", "data/gke-dashboard.js", "data/claim_review_queue.json", "data/claim_review_queue.js", "data/language-index-part-0.js", "data/language-index-part-1.js", "data/language-index-part-2.js", "data/language-index-part-3.js"]
+FILES = ["index.html", "styles.css", "app.js", "atlas.js", "i18n.js", "toolbar.js", "favicon.svg", "data/gke-dashboard.js", "data/claim_review_queue.json", "data/claim_review_queue.js", "data/language-index-part-0.js", "data/language-index-part-1.js", "data/language-index-part-2.js", "data/language-index-part-3.js", "vendor/pdfjs/LICENSE"]
+
+FILES += [str(path.relative_to(WEB)) for path in sorted((WEB / "vendor/pdfjs/parts").glob("*.b64"))]
 
 for relative in FILES:
     source = WEB / relative

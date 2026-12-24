@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -15,9 +15,9 @@
   <meta name="twitter:title" content="Global Knowledge Engine">
   <meta name="twitter:description" content="An open-source research workspace for cross-disciplinary, multilingual and historical knowledge exploration.">
   <link rel="canonical" href="https://salarnaderpour13-eng.github.io/global-knowledge-engine/">
-  <title>Global Knowledge Engine (GKE) — Open Research Workspace</title>
+  <title>سامانهٔ دانش جهانی (GKE) — فضای پژوهش باز</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="stylesheet" href="./styles.css?v=15">
+  <link rel="stylesheet" href="./styles.css?v=1219">
 </head>
 <body>
 <div class="startup-splash" id="splashScreen" role="status" aria-live="polite">
@@ -25,7 +25,7 @@
   <strong>unboxDevelopersClub</strong>
   <span class="splash-subtitle">GLOBAL KNOWLEDGE ENGINE</span>
   <div class="splash-loader" aria-hidden="true"></div>
-  <span class="splash-loading-text">Loading research environment</span>
+  <span class="splash-loading-text">در حال بارگذاری محیط پژوهش</span>
 </div>
 
 <div class="startup-overlay" id="welcomeGate" hidden>
@@ -35,19 +35,19 @@
     <h1 id="welcomeTitle">Welcome to GKE</h1>
     <p class="welcome-lead">Choose how to enter the research workspace: full cloud access with a personal GKE key, or a limited local demo with no API key.</p>
     <div class="welcome-steps">
-      <h2>Full GKE access</h2>
+      <h2>دسترسی کامل GKE</h2>
       <ol>
-        <li>Select <b>Create account and get key</b>. GKE creates a private access key for this account.</li>
+        <li>گزینهٔ «ایجاد حساب و دریافت کلید» را انتخاب کنید؛ GKE برای این حساب یک کلید دسترسی خصوصی ایجاد می‌کند.</li>
         <li>Copy and safely store the key. It is displayed only once.</li>
-        <li>Use the personal key for cloud graph jobs. The base allowance is 25 jobs per month.</li>
+        <li>برای پردازش ابری گراف از کلید شخصی استفاده کنید. سهمیهٔ پایه ۲۵ کار در ماه است.</li>
       </ol>
-      <p><b>Important:</b> A GKE gateway key is not an OpenAI, Gemini or other model-provider API key. Provider keys are configured separately in <b>AI Models</b>.</p>
+      <p><b>نکتهٔ مهم:</b> کلید درگاه GKE با کلید API ارائه‌دهندگان مدل مانند OpenAI و Gemini یکسان نیست. کلید هر ارائه‌دهنده جداگانه در بخش <b>مدل‌های هوش مصنوعی</b> تنظیم می‌شود.</p>
     </div>
     <div class="welcome-actions">
       <button class="primary-button" id="welcomeRegisterAccount">Create account and get key</button>
       <button class="outline-button" id="welcomeDemoMode">Try limited demo · no API</button>
     </div>
-    <p class="demo-intro-note">The demo uses the bundled snapshot only: up to 100 concepts and 250 links. Local search, graph exploration and exports work; cloud processing and AI model requests stay off.</p>
+    <p class="demo-intro-note">دمو فقط از دادهٔ نمونهٔ همراه برنامه استفاده می‌کند: حداکثر ۱۰۰ مفهوم و ۲۵۰ رابطه. جست‌وجوی محلی، کاوش گراف و خروجی گرفتن فعال است؛ پردازش ابری و درخواست‌های مدل هوش مصنوعی غیرفعال‌اند.</p>
     <div class="welcome-key-panel" id="welcomeKeyPanel" hidden>
       <label class="modal-label">Your new GKE key — copy it before continuing
         <input id="welcomeIssuedToken" type="text" dir="ltr" readonly autocomplete="off">
@@ -94,8 +94,8 @@
       <label class="language-control" title="Interface language">
         <span>Language</span>
         <select id="languageSwitcher" aria-label="Interface language">
-          <option value="en" selected>English</option>
-          <option value="fa">فارسی</option>
+          <option value="en">English</option>
+          <option value="fa" selected>فارسی</option>
         </select>
       </label>
       <button class="icon-button" id="cloudButton" title="Cloud connection settings">☁</button>
@@ -112,6 +112,7 @@
       <button class="nav-tab active" data-view="graph"><span>◈</span> گراف دانش</button>
       <button class="nav-tab" data-view="history"><span>◷</span> اطلس تاریخی</button>
       <button class="nav-tab" data-view="sources"><span>▤</span> پوشش منابع</button>
+      <button class="nav-tab" data-view="atlas"><span>⌘</span> اطلس ارجاعات</button>
       <button class="nav-tab" data-view="evidence"><span>◇</span> ارزیابی شواهد</button>
       <button class="nav-tab" data-view="models"><span>✦</span> مدل‌های هوش مصنوعی</button>
     </div>
@@ -142,6 +143,7 @@
         <button class="tree-item selected" data-view="graph"><span class="tree-glyph cyan">◉</span><span>شبکهٔ مفاهیم</span><small>100</small></button>
         <button class="tree-item" data-view="history"><span class="tree-glyph amber">◷</span><span>تحول تاریخی</span><small>1.8k</small></button>
         <button class="tree-item" data-view="sources"><span class="tree-glyph blue">▤</span><span>کتابخانهٔ منابع</span><small>11</small></button>
+        <button class="tree-item" data-view="atlas"><span class="tree-glyph amber">⌘</span><span>اطلس ارجاعات مقاله‌ها</span><small>DOI</small></button>
         <button class="tree-item" data-view="evidence"><span class="tree-glyph violet">◇</span><span>صف بررسی ادعاها</span><small>287</small></button>
         <button class="tree-item" data-view="models"><span class="tree-glyph cyan">✦</span><span>مدل‌های هوش مصنوعی</span><small id="modelCount">0</small></button>
       </section>
@@ -339,6 +341,43 @@
         <div class="method-note"><b>اصل روش‌شناختی:</b> جملهٔ استخراج‌شده از چکیده، یک نامزد برای بررسی است؛ نه ادعای تأییدشده، نه واحد مستقل شواهد و نه نشانهٔ حمایت یا مخالفت پژوهش. ارزیابی‌های شما محلی هستند و به‌عنوان نتیجهٔ علمی منتشر نمی‌شوند.</div>
       </section>
 
+      <section class="view" id="view-atlas">
+        <div class="view-heading">
+          <div><div class="eyebrow">SCHOLARLY CITATION ATLAS / 06</div><h1>اطلس ارجاعات و مسیر دسترسی مقاله</h1><p>یک مقاله را جست‌وجو یا فایل مرجع آن را بارگذاری کنید؛ سپس زنجیرهٔ ارجاعات ثبت‌شده و راه‌های دسترسی را بررسی کنید.</p></div>
+          <div class="heading-actions"><span class="status-tag">Crossref · OpenAlex</span></div>
+        </div>
+        <details class="guide-panel" open>
+          <summary><span>راهنمای این صفحه</span><b>چطور اطلس ارجاعات را بسازم؟</b></summary>
+          <div class="guide-content">
+            <p>۱) عنوان مقاله، نام نویسنده، موضوع یا DOI را جست‌وجو کنید. ۲) مقالهٔ درست را از نتایج انتخاب کنید. ۳) گره مرکزی، References آن مقاله را نشان می‌دهد؛ هر گره فرعی به یک مرجع اشاره دارد. ۴) با انتخاب هر مرجع، اطلاعات نویسنده، تاریخ، برچسب‌ها، چکیده و مسیرهای DOI یا PDF را بررسی کنید. ۵) برای شروع از یک فایل PDF، BibTeX، RIS یا JSON نیز استفاده کنید.</p>
+            <p class="guide-warning">این نقشه، ارجاع‌های ثبت‌شده در فراداده را نشان می‌دهد؛ نه لزوماً همهٔ منابع متن کامل مقاله. وجود یک ارجاع به معنای تأیید علمی یا موافقت نویسنده با آن منبع نیست. رکوردهای فاقد DOI به‌عنوان «تطبیق‌نیافته» نگه داشته می‌شوند.</p>
+          </div>
+        </details>
+        <div class="atlas-search-panel">
+          <label class="atlas-query-field" for="atlasQuery"><span>جست‌وجوی مقاله یا مفهوم</span><input id="atlasQuery" type="search" placeholder="مثلاً general relativity، Einstein یا 10.xxxx/xxxxx" autocomplete="off"></label>
+          <button type="button" class="primary-button" id="atlasSearchButton">جست‌وجو در منابع علمی</button>
+          <label class="atlas-upload-button" for="atlasUpload">بارگذاری مقاله / فایل ارجاع<input id="atlasUpload" type="file" accept=".pdf,.bib,.ris,.json,.txt,application/pdf,application/json,text/plain"></label>
+          <button type="button" class="outline-button" id="atlasClearButton">پاک‌کردن</button>
+        </div>
+        <p class="atlas-privacy-note">PDF با PDF.js در مرورگر همین دستگاه خوانده می‌شود و فایل کامل به سرور پروژه ارسال نمی‌شود؛ فقط DOI یا عنوان استخراج‌شده برای جست‌وجو به Crossref و OpenAlex فرستاده می‌شود. فایل‌های BibTeX، RIS و JSON نیز محلی خوانده می‌شوند.</p>
+        <div id="atlasImportStatus" class="atlas-import-status" aria-live="polite"></div>
+        <div id="atlasMessage" class="atlas-message" aria-live="polite">برای شروع، عنوان مقاله، نام نویسنده، موضوع یا DOI را وارد کنید.</div>
+        <div id="atlasSearchResults" class="atlas-search-results" aria-live="polite"></div>
+        <div class="atlas-workspace">
+          <section class="atlas-map-section">
+            <div class="atlas-section-heading"><div><span class="panel-kicker">REFERENCE NETWORK</span><h2>نقشهٔ مراجع</h2></div><span class="status-tag">جهت پیوند: مقالهٔ مبنا ← مرجع</span></div>
+            <div class="atlas-map" id="atlasMap" hidden>
+              <svg id="atlasEdges" aria-hidden="true"></svg>
+              <button type="button" class="atlas-root-node" id="atlasRootNode"></button>
+              <div id="atlasRefs" class="atlas-ref-grid"></div>
+            </div>
+            <div class="atlas-map-legend"><span><i class="atlas-legend-root"></i> مقالهٔ مبنا</span><span><i class="atlas-legend-ref"></i> مرجع</span><span><i class="atlas-legend-dashed"></i> ارجاع فاقد DOI / تطبیق‌نیافته</span></div>
+          </section>
+          <aside class="atlas-detail-panel" id="atlasDetailPanel"><p class="atlas-empty">برای دیدن جزئیات، یک مقاله یا ارجاع را انتخاب کنید.</p></aside>
+        </div>
+        <div class="method-note"><b>منشأ و محدودیت داده:</b> جست‌وجو و رکوردهای کتاب‌شناختی از Crossref و OpenAlex دریافت می‌شوند؛ نشانی‌های PDF دسترس‌آزاد، در صورت وجود، از فرادادهٔ این منابع تکمیل می‌شوند. ممکن است ناشر همهٔ مراجع، چکیده یا فایل PDF را در فراداده ثبت نکرده باشد.</div>
+      </section>
+
       <section class="view" id="view-models">
         <div class="view-heading"><div><div class="eyebrow">AI MODEL CONNECTOR / 05</div><h1>اتصال مدل‌های هوش مصنوعی</h1><p>ارائه‌دهنده، نشانی API، مدل و کلید اختصاصی خودت را مدیریت و آزمایش کن.</p></div><div class="heading-actions"><span class="status-tag">پشتیبانی از APIهای سازگار و چند پروتکل</span></div></div>
         <details class="guide-panel"><summary><span>راهنمای این صفحه</span><b>چطور یک مدل جدید اضافه کنم؟</b></summary><div class="guide-content"><p>۱) یک نام دلخواه برای اتصال وارد کن. ۲) پروتکل API را انتخاب کن: OpenAI-compatible برای سرویس‌هایی مانند OpenAI، OpenRouter، Groq، Mistral و بسیاری از سرورهای محلی؛ یا پروتکل Anthropic / Gemini. ۳) نشانی کامل endpoint، شناسهٔ مدل و کلید را وارد کن. ۴) «آزمایش اتصال» را بزن و پس از موفقیت «ذخیرهٔ مدل» را انتخاب کن. ۵) مدل ذخیره‌شده را در محیط آزمایش انتخاب و پیام پژوهشی بفرست.</p><p class="guide-warning">کلید API مدل را از داشبورد رسمی همان ارائه‌دهنده بساز؛ این کلید با GKE_API_TOKEN فرق دارد. لینک‌های رسمی: <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">OpenAI</a> · <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google Gemini</a> · <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">Anthropic</a> · <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">OpenRouter</a> · <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">Groq</a> · <a href="https://console.mistral.ai/api-keys/" target="_blank" rel="noopener noreferrer">Mistral</a> · <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">DeepSeek</a>. شرایط سنی، هزینه، اعتبار و محدودیت هر سرویس را پیش از استفاده بررسی کنید؛ در صورت نیاز به پرداخت یا احراز هویت، از والد یا سرپرست کمک بگیرید. در مرورگرهای وب endpoint باید CORS را بپذیرد. در Web و Windows کلید فقط در حافظهٔ همان نشست است؛ Android آن را با Android Keystore رمزنگاری می‌کند.</p></div></details>
@@ -479,8 +518,9 @@
 <script src="./data/gke-dashboard.js?v=3"></script>
 <script src="./data/claim_review_queue.js?v=1"></script>
 <script src="./data/language-index-manifest.js?v=1"></script>
-<script src="./i18n.js?v=9"></script>
-<script src="./app.js?v=21"></script>
+<script src="./i18n.js?v=22"></script>
+<script src="./app.js?v=34"></script>
+<script src="./atlas.js?v=14"></script>
 <script src="./toolbar.js?v=3"></script>
 </body>
 </html>

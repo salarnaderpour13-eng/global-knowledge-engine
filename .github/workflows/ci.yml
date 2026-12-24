@@ -37,6 +37,7 @@ jobs:
         run: |
           python -m json.tool web/data/gke-dashboard.json >/dev/null
           node --check web/app.js
+          node --check web/atlas.js
           node --check web/i18n.js
           node --check web/toolbar.js
           node --check cloudflare/gke-mobile-worker.js
@@ -44,6 +45,7 @@ jobs:
           cmp web/index.html android/app/src/main/assets/gke/index.html
           cmp web/styles.css android/app/src/main/assets/gke/styles.css
           cmp web/app.js android/app/src/main/assets/gke/app.js
+          cmp web/atlas.js android/app/src/main/assets/gke/atlas.js
           cmp web/i18n.js android/app/src/main/assets/gke/i18n.js
           cmp web/toolbar.js android/app/src/main/assets/gke/toolbar.js
           cmp web/data/gke-dashboard.js android/app/src/main/assets/gke/data/gke-dashboard.js
@@ -100,6 +102,8 @@ jobs:
           gradle-version: '8.9'
       - name: Build, install and launch APK in Android emulator
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ANDROID_I_WANT_MY_TCG: "yes"
         with:
           api-level: 35
           target: google_apis

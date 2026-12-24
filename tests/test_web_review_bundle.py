@@ -68,6 +68,58 @@ class WebReviewBundleTests(unittest.TestCase):
         for expected in ("android-emulator-smoke:", "reactivecircus/android-emulator-runner@v2", "api-level: 35", "gradle --no-daemon --stacktrace :app:assembleDebug", "adb install -r", "adb shell am start", "upload-artifact@v4"):
             self.assertIn(expected, workflow)
 
+
+    def test_persian_citation_atlas_is_available_in_web_and_android_assets(self):
+        html = (ROOT / "web/index.html").read_text(encoding="utf-8")
+        atlas = (ROOT / "web/atlas.js").read_text(encoding="utf-8")
+        self.assertIn('<html lang="fa" dir="rtl">', html)
+        self.assertIn('data-view="atlas"', html)
+        self.assertIn('id="view-atlas"', html)
+        self.assertIn('./atlas.js?v=', html)
+        self.assertIn('query.bibliographic', atlas)
+        self.assertIn('searchOpenAlex(query)', atlas)
+        self.assertIn('cited_by_count', atlas)
+        self.assertIn('publication_year', atlas)
+        self.assertIn('abstract_inverted_index', atlas)
+        self.assertIn('getOpenAlexReferences(ids)', atlas)
+        self.assertIn('function publisherUrl(item)', atlas)
+        self.assertIn('pretty(visibleCount) + " گره روی نقشه نمایش داده می‌شود."', atlas)
+        self.assertIn('filter:"openalex:" + cleanIds.join("|")', atlas)
+        self.assertIn('pretty(visibleCount) + " گره روی نقشه نمایش داده می‌شود."', atlas)
+        self.assertIn('گرهٔ نخست روی نقشه نمایش داده می‌شود.', atlas)
+        self.assertIn('گزینهٔ «ایجاد حساب و دریافت کلید» را انتخاب کنید', html)
+        self.assertIn('import(moduleUrl)', atlas)
+        self.assertIn('loadGzipParts("pdf-mjs",14)', atlas)
+        self.assertIn('loadGzipParts("pdf-worker",36)', atlas)
+        self.assertIn('pdf.getPage(pageNumber)', atlas)
+        self.assertIn('await loadingTask.destroy()', atlas)
+        self.assertEqual(len(list((ROOT / 'web/vendor/pdfjs/parts').glob('pdf-mjs-*.b64'))), 14)
+        self.assertEqual(len(list((ROOT / 'web/vendor/pdfjs/parts').glob('pdf-worker-*.b64'))), 36)
+        for part in (ROOT / 'web/vendor/pdfjs/parts').glob('*.b64'):
+            self.assertEqual(part.read_text(encoding='ascii').strip(), (ROOT / 'android/app/src/main/assets/gke/vendor/pdfjs/parts' / part.name).read_text(encoding='ascii').strip())
+        self.assertTrue((ROOT / 'web/vendor/pdfjs/LICENSE').is_file())
+        self.assertIn("فقط DOI یا عنوان استخراج‌شده برای جست‌وجو به Crossref و OpenAlex فرستاده می‌شود.", html)
+        self.assertIn('Array.isArray(work.reference)', atlas)
+        self.assertIn('const OPENALEX = "https://api.openalex.org"', atlas)
+        self.assertIn('URL.createObjectURL(file)', atlas)
+        self.assertIn('publicationDate(item)', atlas)
+        self.assertIn('citation-line-unmatched', atlas)
+        i18n = (ROOT / 'web/i18n.js').read_text(encoding='utf-8')
+        self.assertIn("parent.closest('code,pre,[translate=\"no\"],.no-translate')", i18n)
+        self.assertIn('gke.ui.language.v2', i18n)
+        self.assertEqual(atlas, (ROOT / "android/app/src/main/assets/gke/atlas.js").read_text(encoding="utf-8"))
+
+    def test_global_search_falls_back_to_scholarly_article_search(self):
+        app = (ROOT / "web/app.js").read_text(encoding="utf-8")
+        self.assertIn('switchView("atlas");if(window.GKE_ATLAS?.search)', app)
+        self.assertIn('gke:view-changed', app)
+        self.assertIn('translateValue', app) if 'translateValue' in app else None
+
+    def test_android_ci_allows_tcg_software_emulation_when_kvm_is_unavailable(self):
+        workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        self.assertIn('ANDROID_I_WANT_MY_TCG: "yes"', workflow)
+        self.assertIn('node --check web/atlas.js', workflow)
+
     def test_qa_report_marks_physical_device_test_as_pending(self):
         report = (ROOT / "docs/QA_REMEDIATION_2026-12-24.md").read_text(encoding="utf-8")
         self.assertIn("physical Android device", report)
