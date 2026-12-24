@@ -8,6 +8,9 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
+import java.util.zip.GZIPInputStream
 import java.net.HttpURLConnection
 import java.net.URL
 import kotlin.concurrent.thread
@@ -33,7 +36,7 @@ class MainActivity : Activity() {
         workspace = WebView(this).apply {
             setBackgroundColor(Color.rgb(8, 13, 21))
             settings.javaScriptEnabled = true
-            settings.domStorageEnabled = false
+            settings.domStorageEnabled = true
             settings.allowFileAccess = true
             settings.allowContentAccess = false
             settings.allowFileAccessFromFileURLs = false
@@ -82,6 +85,27 @@ class MainActivity : Activity() {
 
         @JavascriptInterface
         fun saveModelProviders(payload: String): Boolean = saveEncryptedPreference("models_cipher", "models_iv", payload, 250_000)
+
+        @JavascriptInterface
+        fun gunzipBase64(payload: String): String {
+            if (payload.length > 4_000_000) return ""
+            return try {
+                val compressed = Base64.decode(payload, Base64.NO_WRAP)
+                val output = ByteArrayOutputStream()
+                GZIPInputStream(ByteArrayInputStream(compressed)).use { input ->
+                    val buffer = ByteArray(16_384)
+                    while (true) {
+                        val count = input.read(buffer)
+                        if (count < 0) break
+                        if (output.size() + count > 32_000_000) return ""
+                        output.write(buffer, 0, count)
+                    }
+                }
+                String(output.toByteArray(), Charsets.UTF_8)
+            } catch (_: Exception) {
+                ""
+            }
+        }
 
         @JavascriptInterface
         fun requestModel(payload: String, requestId: String) {

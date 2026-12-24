@@ -16,7 +16,8 @@
   <meta name="twitter:description" content="An open-source research workspace for cross-disciplinary, multilingual and historical knowledge exploration.">
   <link rel="canonical" href="https://salarnaderpour13-eng.github.io/global-knowledge-engine/">
   <title>Global Knowledge Engine (GKE) — Open Research Workspace</title>
-  <link rel="stylesheet" href="./styles.css?v=13">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css?v=15">
 </head>
 <body>
 <div class="startup-splash" id="splashScreen" role="status" aria-live="polite">
@@ -210,13 +211,14 @@
             <label class="filter-field"><span>مفهوم</span><input id="graphSearch" placeholder="برای مثال: philosophy"></label>
             <label class="filter-field select-field"><span>تعداد گره</span><select id="graphTopK"><option value="100">۱۰۰</option><option value="200">۲۰۰</option><option value="500">۵۰۰</option><option value="1000" selected>۱۰۰۰</option></select></label>
             <label class="filter-field select-field"><span>حداقل ارتباط</span><select id="edgeThreshold"><option value="1">همهٔ روابط</option><option value="2" selected>۲ سند مشترک</option><option value="10">۱۰ سند مشترک</option><option value="25">۲۵ سند مشترک</option><option value="50">۵۰ سند مشترک</option></select></label>
-            <label class="filter-field year-field"><span>از سال</span><input id="graphStartYear" type="number" value="-600" min="-3000" max="3000" aria-label="از سال"></label>
-            <label class="filter-field year-field"><span>تا سال</span><input id="graphEndYear" type="number" value="2026" min="-3000" max="3000" aria-label="تا سال"></label>
+            <label class="filter-field year-field"><span>از سال انتشار</span><input id="graphStartYear" type="number" value="-600" min="-3000" max="3000" aria-label="از سال انتشار"></label>
+            <label class="filter-field year-field"><span>تا سال انتشار</span><input id="graphEndYear" type="number" value="2026" min="-3000" max="3000" aria-label="تا سال انتشار"></label>
             <label class="toggle-field"><input type="checkbox" id="labelToggle" checked><span class="toggle-ui"></span> برچسب مفاهیم</label>
             <label class="toggle-field"><input type="checkbox" id="showIsolated"><span class="toggle-ui"></span> گره‌های بی‌پیوند (<span id="isolatedCount">—</span>)</label>
           </div>
           <div class="graph-stats-inline"><span><i class="legend-node"></i><b id="graphNodeCount">—</b> گره</span><span><i class="legend-edge"></i><b id="graphEdgeCount">—</b> رابطه</span></div>
         </div>
+        <p class="graph-date-note">بازهٔ سال انتشار فقط هنگام ساخت گراف تازه از طریق درگاه ابری اعمال می‌شود. نسخهٔ محلی/دمو فاقد تاریخ انتشارِ جداگانه برای هر یال است و با تغییر این دو فیلد فیلتر نمی‌شود.</p>
         <div class="graph-layout-tools">
           <label class="layout-select"><span>چیدمان پیش‌فرض</span><select id="layoutPreset" aria-label="انتخاب چیدمان گراف"><option value="force">نیرویی / خودکار</option><option value="radial">شعاعی</option><option value="circle">دایره‌ای</option><option value="grid">شبکه‌ای</option><option value="hierarchy">سلسله‌مراتبی</option><option value="concentric">حلقه‌ای</option><option value="custom">چیدمان دستی</option></select></label>
           <span class="layout-hint">گره‌ها را بکشید و جابه‌جا کنید؛ تغییرات روی همین دستگاه ذخیره می‌شود.</span>
@@ -319,7 +321,7 @@
         <div class="source-layout">
           <article class="dash-panel source-panel"><div class="panel-heading"><div><span class="panel-kicker">CONNECTED SOURCE REGISTRY</span><h3>منابع واردشده در مجموعه</h3></div><span class="status-tag">فهرست دادهٔ فعلی</span></div><div id="sourceTable"></div></article>
           <article class="dash-panel gap-panel"><div class="panel-heading"><div><span class="panel-kicker">KNOWN COVERAGE GAPS</span><h3>شکاف‌های پوشش شناخته‌شده</h3></div><span class="status-tag warning">نیازمند توسعه</span></div><div id="gapList"></div></article>
-          <article class="dash-panel language-panel"><div class="panel-heading"><div><span class="panel-kicker">LANGUAGE METADATA</span><h3>کدهای زبان پرتکرار</h3></div></div><div id="languageChart" class="bar-chart"></div></article>
+          <article class="dash-panel language-panel"><div class="panel-heading"><div><span class="panel-kicker">LANGUAGE METADATA</span><h3>کدهای زبان پرتکرار</h3></div></div><div class="language-filter-row"><label for="languageFilter">زبان در نمایهٔ فراداده</label><select id="languageFilter"><option value="">همهٔ زبان‌ها</option></select></div><div id="languageFilterSummary" class="language-filter-summary" aria-live="polite">برای مشاهدهٔ رکوردهای یک زبان، آن را انتخاب کنید.</div><label class="language-record-search" for="languageRecordSearch">جست‌وجو در رکوردهای زبان انتخاب‌شده<input id="languageRecordSearch" type="search" placeholder="عنوان، شناسه یا منبع"></label><div id="languageRecords" class="language-records" aria-live="polite"></div><div id="languagePager" class="language-pager"></div><div id="languageChart" class="bar-chart"></div></article>
           <article class="dash-panel family-panel"><div class="panel-heading"><div><span class="panel-kicker">RECORD FAMILIES</span><h3>توزیع نوع رکورد در مجموعهٔ یکپارچه</h3></div></div><div id="familyChart" class="bar-chart"></div></article>
         </div>
         <div class="method-note"><b>یادآوری پوشش:</b> تعداد رکوردهای واردشده معادل حجم کل دانش بشری، جامعیت یک دوره یا کیفیت علمی محتوا نیست. متادیتا نیز مجوز بازنشر متن کامل را ایجاد نمی‌کند.</div>
@@ -327,16 +329,14 @@
 
       <section class="view" id="view-evidence">
         <div class="view-heading">
-          <div><div class="eyebrow">EVIDENCE WORKBENCH / 04</div><h1>کارگاه ارزیابی شواهد</h1><p>صف فعلی، جمله‌های نامزد ادعا را برای بررسی انسانی فهرست می‌کند.</p></div>
-          <div class="heading-actions"><span class="status-tag warning">تحلیل اعتبار هنوز انجام نشده</span></div>
+          <div><div class="eyebrow">EVIDENCE WORKBENCH / 04</div><h1>کارگاه ارزیابی شواهد</h1><p>۲۸۷ جملهٔ نامزد از چکیده‌ها؛ هر ردیف نیازمند ارزیابی انسانی و پیوند به منبع اصلی است.</p></div>
+          <div class="heading-actions"><button class="outline-button" id="exportEvidenceReviews">⇩ خروجی JSON</button><button class="outline-button" id="exportEvidenceCsv">⇩ خروجی CSV</button><span class="status-tag warning">هیچ ادعایی خودکار تأیید نشده</span></div>
         </div>
-        <details class="guide-panel"><summary><span>راهنمای این صفحه</span><b>چطور صف ادعاها را ارزیابی کنم؟</b></summary><div class="guide-content"><p>۱) ابتدا نامزدهای استخراج‌شده را جمله‌های نیازمند بازبینی بدان. ۲) هر جمله را به منبع اصلی و بخش دقیق متن پیوند بده. ۳) سپس نوع مطالعه، روش، محدودیت‌ها و خطر سوگیری را بررسی کن. ۴) در مرحلهٔ بعد شواهد حمایت‌کننده، مخالف و خنثی را جداگانه ثبت کن.</p><p class="guide-warning">این صفحه فعلاً وضعیت صف را نشان می‌دهد؛ ادعاها اعتبارسنجی نشده‌اند و قطبیت شواهد به‌صورت خودکار تعیین نشده است.</p></div></details>
+        <details class="guide-panel"><summary><span>راهنمای این صفحه</span><b>روش بررسی هر نامزد</b></summary><div class="guide-content"><p>۱) متن دقیق و صفحهٔ منبع را بازبینی کن. ۲) بررسی کن جمله واقعاً یک گزارهٔ پژوهشی مستقل است یا صرفاً توصیف فراداده. ۳) نسبت شواهد را فقط پس از خواندن منبع تعیین کن. ۴) نوع مطالعه، جمعیت/نمونه و خطر سوگیری را جداگانه ثبت کن. ۵) یادداشت و وضعیت بررسی را ذخیره کن.</p><p class="guide-warning">گزینه‌های «حمایت/مخالفت» صرفاً برچسبی هستند که بازبین انتخاب می‌کند؛ سامانه آن‌ها را استنتاج نمی‌کند. داده‌های بررسی در مرورگر همین دستگاه ذخیره می‌شوند.</p></div></details>
         <div class="evidence-kpis" id="evidenceKpis"></div>
-        <div class="evidence-layout">
-          <article class="dash-panel evidence-panel"><div class="panel-heading"><div><span class="panel-kicker">REVIEW QUEUE</span><h3>وضعیت صف بررسی</h3></div></div><div id="evidenceStatus"></div></article>
-          <article class="dash-panel evidence-rules"><div class="panel-heading"><div><span class="panel-kicker">VALIDATION RULES</span><h3>آنچه هنوز نباید نتیجه‌گیری شود</h3></div></div><div id="evidenceLimits"></div></article>
-        </div>
-        <div class="method-note"><b>اصل روش‌شناختی:</b> جملهٔ استخراج‌شده از چکیده، یک نامزد برای بررسی است؛ نه ادعای تأییدشده، نه واحد مستقل شواهد و نه نشانهٔ حمایت یا مخالفت پژوهش.</div>
+        <div class="evidence-review-toolbar"><label>جست‌وجو در جمله/عنوان <input id="evidenceSearch" type="search" placeholder="واژه، DOI، عنوان یا شناسهٔ سند"></label><label>وضعیت بررسی <select id="evidenceStatusFilter"><option value="all">همه</option><option value="unreviewed">بررسی‌نشده</option><option value="reviewed">بررسی‌شده</option><option value="needs_more">نیازمند شواهد بیشتر</option><option value="not_claim">نامزدِ ادعا نیست</option></select></label><label>نوع نامزد <select id="evidenceTypeFilter"><option value="all">همهٔ انواع</option><option value="causal_candidate">علّی</option><option value="association_candidate">ارتباطی</option><option value="predictive_candidate">پیش‌بینانه</option><option value="theoretical_candidate">نظری</option><option value="normative_candidate">هنجاری</option><option value="descriptive_or_unknown">توصیفی/نامشخص</option></select></label></div>
+        <div class="evidence-review-layout"><article class="dash-panel evidence-queue-panel"><div class="panel-heading"><div><span class="panel-kicker">CLAIM CANDIDATES</span><h3>فهرست نامزدها</h3></div><span id="evidenceResultCount" class="status-tag">۰ ردیف</span></div><div id="evidenceQueueList" class="evidence-queue-list"></div></article><article class="dash-panel evidence-detail-panel"><div class="panel-heading"><div><span class="panel-kicker">HUMAN REVIEW</span><h3>جزئیات و ارزیابی بازبین</h3></div><span id="evidenceSelectedId" class="status-tag">انتخاب نشده</span></div><div id="evidenceDetail"><p class="inspector-note">برای شروع، یک ردیف از فهرست نامزدها را انتخاب کنید.</p></div></article></div>
+        <div class="method-note"><b>اصل روش‌شناختی:</b> جملهٔ استخراج‌شده از چکیده، یک نامزد برای بررسی است؛ نه ادعای تأییدشده، نه واحد مستقل شواهد و نه نشانهٔ حمایت یا مخالفت پژوهش. ارزیابی‌های شما محلی هستند و به‌عنوان نتیجهٔ علمی منتشر نمی‌شوند.</div>
       </section>
 
       <section class="view" id="view-models">
@@ -477,8 +477,10 @@
 
 <div class="toast-region" id="toastRegion" aria-live="polite"></div>
 <script src="./data/gke-dashboard.js?v=3"></script>
-<script src="./i18n.js?v=7"></script>
-<script src="./app.js?v=16"></script>
+<script src="./data/claim_review_queue.js?v=1"></script>
+<script src="./data/language-index-manifest.js?v=1"></script>
+<script src="./i18n.js?v=9"></script>
+<script src="./app.js?v=21"></script>
 <script src="./toolbar.js?v=3"></script>
 </body>
 </html>
