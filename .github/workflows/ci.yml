@@ -37,6 +37,7 @@ jobs:
         run: |
           python -m json.tool web/data/gke-dashboard.json >/dev/null
           node --check web/app.js
+          node --check web/atlas.js
           node --check web/i18n.js
           node --check web/toolbar.js
           node --check cloudflare/gke-mobile-worker.js
@@ -44,6 +45,7 @@ jobs:
           cmp web/index.html android/app/src/main/assets/gke/index.html
           cmp web/styles.css android/app/src/main/assets/gke/styles.css
           cmp web/app.js android/app/src/main/assets/gke/app.js
+          cmp web/atlas.js android/app/src/main/assets/gke/atlas.js
           cmp web/i18n.js android/app/src/main/assets/gke/i18n.js
           cmp web/toolbar.js android/app/src/main/assets/gke/toolbar.js
           cmp web/data/gke-dashboard.js android/app/src/main/assets/gke/data/gke-dashboard.js
@@ -78,3 +80,53 @@ jobs:
             dist/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
+
+  android-emulator-smoke:
+    name: Android APK build and emulator install smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build, install and launch APK in Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          ANDROID_I_WANT_MY_TCG: "yes"
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          disable-animations: true
+          script: |
+            cd android
+            gradle --no-daemon --stacktrace :app:assembleDebug
+            test -s app/build/outputs/apk/debug/app-debug.apk
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb shell am start -W -n org.gke.mobile/.MainActivity
+            adb shell pidof org.gke.mobile
+            adb shell dumpsys activity activities | grep -E 'mResumedActivity.*org.gke.mobile|topResumedActivity.*org.gke.mobile'
+            adb shell screencap -p /sdcard/gke-emulator-smoke.png
+            adb pull /sdcard/gke-emulator-smoke.png ../gke-emulator-smoke.png
+      - name: Upload debug APK and emulator screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: GKE-Android-debug-APK-and-emulator-smoke
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/gke-emulator-smoke.png
+          if-no-files-found: error
+          retention-days: 14
